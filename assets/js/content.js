@@ -18,7 +18,7 @@ window.SITE = {
 
   /* ---------- Identity ---------- */
   name: "Jason Gates",
-  handle: "@man1n",
+  handle: "@carefreeartist",
   // Rotating words after "I make…" in the hero
   roles: ["Video Editor", "Content Creator", "Storyteller", "Motion Designer"],
   tagline:

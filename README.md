@@ -1,4 +1,4 @@
-# man1n.github.io
+# carefreeartist.github.io
 
 Interactive portfolio for a video editor and content creator. It's a static site (HTML, CSS and vanilla JS) with no build step, so GitHub Pages serves it as-is.
 
