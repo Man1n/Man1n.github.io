@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost footage · 404</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .lost { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px var(--gutter); position: relative; overflow: hidden; }
+    .lost__ring { position: relative; width: min(64vmin, 420px); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(242,237,228,.5); display: grid; place-items: center; margin: 0 auto 36px; overflow: hidden; box-shadow: 0 0 0 14px var(--bg), 0 0 0 16px rgba(242,237,228,.18); }
+    .lost__ring::before, .lost__ring::after { content: ""; position: absolute; background: rgba(242,237,228,.25); }
+    .lost__ring::before { left: 0; right: 0; top: 50%; height: 1px; }
+    .lost__ring::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .lost__ring .leader__sweep { animation-duration: 2.4s; }
+    .lost__num { position: relative; font: 400 clamp(5rem, 20vmin, 9rem)/1 var(--display); }
+    .lost__kanji { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font: 800 clamp(5rem, 14vw, 12rem)/1 var(--jp); color: var(--red); opacity: .9; z-index: -1; }
+    .lost h1 { font: 400 clamp(2.2rem, 5vw, 3.6rem)/1 var(--display); text-transform: uppercase; }
+    .lost p { color: var(--fg-2); margin: 14px auto 28px; max-width: 40ch; }
+    .lost .mono { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; display: block; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+  <main class="lost">
+    <span class="lost__kanji" lang="ja" aria-hidden="true">迷子</span>
+    <div>
+      <div class="lost__ring" aria-hidden="true"><div class="leader__sweep"></div><span class="lost__num">404</span></div>
+      <span class="mono">Media offline · clip not found</span>
+      <h1>This shot didn't make the final cut</h1>
+      <p>The page you're looking for was trimmed, moved or never rendered. Let's get you back to the timeline.</p>
+      <a class="btn btn--red btn--lg" href="/">Back to the reel <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,269 +1,409 @@
 <!DOCTYPE html>
-<!--Created By Jason Gates-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My website </title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/a013bc0fb4.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jason Gates · Video Editor &amp; Content Creator</title>
+  <meta name="description" content="Jason Gates is a video editor and content creator making YouTube videos, short-form content, brand films, motion graphics and color grades.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://man1n.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jason Gates · Video Editor &amp; Content Creator">
+  <meta property="og:description" content="Showreel, selected work, short-form and services. Let's make something people finish watching.">
+  <meta property="og:url" content="https://man1n.github.io/">
+  <meta property="og:image" content="https://man1n.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (!sessionStorage.getItem('intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+      }
+    } catch (e) {}
+  </script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-    <!--Home page-->
-    <div class="header">
-        <div class="container">
-            <nav id="navbar">
-                <a href="index.html" class="logo"><img src="Images/logo.png" alt="" class="logo"></a>
-				
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="skills.html">Skills</a></li>
-                    <li><a href="services.html">Services</a></li>                    
-                    <li><a href="gallery.html">Portfolio</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>                
-            </nav>
-            <div class="icon">
-                <i class="fa-solid fa-bars"></i>
-                <i class="fa-solid fa-xmark"></i>
-            </div>
-            <div class="text-box">
-                <h1>I'm <span class="auto-input"></span></h1>
-                <p>You can reach out to me if you need any help in making a website for you.</p>
-                <a href="#" class="btn">Download CV</a>
-            </div>
+  <!-- ============ Icon sprite ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5-13-7.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21.5 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.7 2 2 0 0 1 3.6 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4.5 21l4-2c1.1.3 2.3.5 3.5.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M13 4.5v4C6 9.5 3 14 2 20c2.5-3.5 6-5.1 11-5.1v4.1l9-7.2-9-7.3Z"/></symbol>
+    <!-- services -->
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M2 12h20"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></g></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.4-6.4 2.1 2.1-6.4 6.4-2.1Z"/></g></symbol>
+    <!-- socials -->
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6A4.5 4.5 0 0 1 16.6 2Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.7-5.9 6.7H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1 5.3-6.1Zm-1.2 17.1h1.8L7.6 4.3H5.6l11 15.3Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3v10h4.9v-10h3.3l.4-4H14Z"/></symbol>
+    <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2 2.5 6v14h5v3h3l3-3h4l5-5V2H4Zm16 12-3 3h-4.5l-3 3v-3H5.5V4H20v10ZM15.5 7.5h2v5h-2v-5Zm-5 0h2v5h-2v-5Z"/></symbol>
+    <symbol id="i-vimeo" viewBox="0 0 24 24"><path fill="currentColor" d="M22 7.4c-.1 2-1.5 4.7-4.2 8.2-2.8 3.6-5.2 5.4-7.1 5.4-1.2 0-2.2-1.1-3.1-3.3L6 12.2c-.6-2.2-1.3-3.3-2-3.3-.2 0-.7.3-1.6 1L1.5 8.7l2.9-2.6c1.3-1.1 2.3-1.7 2.9-1.8 1.5-.1 2.5 1 2.9 3.2.4 2.4.7 3.9.8 4.5.4 2 .9 3 1.4 3 .4 0 1-.6 1.9-1.9.8-1.3 1.3-2.3 1.3-3 .1-1.1-.3-1.7-1.3-1.7-.5 0-1 .1-1.5.3 1-3.3 3-4.9 5.8-4.8 2.1.1 3.1 1.4 3 4Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- ============ Film leader intro ============ -->
+  <div class="leader" aria-hidden="true">
+    <div class="leader__ring">
+      <div class="leader__sweep"></div>
+      <span class="leader__num">3</span>
+    </div>
+    <p class="leader__label">Loading reel · click to skip</p>
+  </div>
+
+  <!-- ============ Cursor ============ -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ============ Nav ============ -->
+  <nav class="nav" aria-label="Main">
+    <div class="nav__progress" aria-hidden="true"><span></span></div>
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand" aria-label="Back to top">
+        <img src="assets/img/logo.png" alt="" width="34" height="34">
+        <span class="nav__name" data-bind="name">Jason Gates</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#shorts">Shorts</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__right">
+        <span class="status" data-status><i></i><span data-bind="availabilityText">Open for projects</span></span>
+        <a href="#contact" class="btn btn--sm btn--red nav__cta">Let's talk</a>
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <ol class="menu__links">
+      <li><a href="#work"><small>01</small>Work<span lang="ja">作品</span></a></li>
+      <li><a href="#shorts"><small>02</small>Shorts<span lang="ja">縦型</span></a></li>
+      <li><a href="#story"><small>03</small>Story<span lang="ja">物語</span></a></li>
+      <li><a href="#services"><small>04</small>Services<span lang="ja">仕事</span></a></li>
+      <li><a href="#contact"><small>05</small>Contact<span lang="ja">連絡</span></a></li>
+    </ol>
+    <div class="menu__foot socials" data-socials></div>
+  </div>
+
+  <main>
+    <!-- ============ HERO / VIEWFINDER ============ -->
+    <header class="hero" id="top" data-cursor="focus">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__leak hero__leak--a"></div>
+        <div class="hero__leak hero__leak--b"></div>
+      </div>
+      <div class="hero__sun" aria-hidden="true"><div class="hero__sun-disc"></div></div>
+
+      <div class="vf" aria-hidden="true">
+        <span class="vf__corner vf__corner--tl"></span><span class="vf__corner vf__corner--tr"></span>
+        <span class="vf__corner vf__corner--bl"></span><span class="vf__corner vf__corner--br"></span>
+        <div class="vf__thirds"></div>
+        <div class="vf__cross"></div>
+        <div class="vf__tl"><span class="rec"><i></i>REC</span><span class="mono" data-timecode>00:00:00:00</span></div>
+        <div class="vf__tr mono"><span>4K UHD</span><span>24P</span><span>ISO 800</span><span>F1.8</span><span class="batt"><i></i></span></div>
+        <div class="vf__bl mono"><div class="meter"><span>L</span><b data-meter></b></div><div class="meter"><span>R</span><b data-meter></b></div></div>
+        <div class="vf__br mono"><span>1/48</span><span>5600K</span><span data-bind="location">Mauritius</span></div>
+      </div>
+
+      <div class="hero__content wrap">
+        <p class="eyebrow mono"><span class="eyebrow__dash"></span><span><span data-bind="handle">@man1n</span> · Video Editor &amp; Content Creator</span></p>
+        <h1 class="hero__title" data-name-split aria-label="Jason Gates">
+          <span class="hero__line">Jason</span>
+          <span class="hero__line">Gates</span>
+        </h1>
+        <p class="hero__role mono"><span class="hero__caret">&gt;</span> <span data-scramble>Video Editor</span><span class="blink">_</span></p>
+        <p class="hero__tagline" data-bind="tagline">I cut stories that hold attention: YouTube videos, short-form, brand films and everything in between.</p>
+        <div class="hero__cta">
+          <button class="btn btn--red btn--lg" data-play-reel data-cursor="play">
+            <svg class="ic"><use href="#i-play"/></svg> Play showreel <span class="mono btn__meta" data-bind="showreel.length">01:24</span>
+          </button>
+          <a href="#work" class="btn btn--ghost btn--lg">See the work <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
+      </div>
+
+      <p class="hero__kanji" lang="ja" aria-hidden="true">映像作家</p>
+      <a href="#reel" class="hero__scroll mono" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+    </header>
+
+    <!-- ============ FILM STRIP MARQUEE ============ -->
+    <div class="strips" aria-hidden="true">
+      <div class="strips__inner">
+        <div class="strip strip--red"><div class="strip__track" data-marquee="1"></div></div>
+        <div class="strip strip--dark"><div class="strip__track" data-marquee="-1"></div></div>
+      </div>
     </div>
 
-    <!--js script for auto-typing-->
+    <!-- ============ STATS ============ -->
+    <section class="stats wrap" aria-label="Numbers">
+      <div class="stats__grid" data-stats></div>
+    </section>
 
-    
-    <script>
-        var typed = new Typed(".auto-input",{
-            strings: ["Jason Gates", "A Web Developer", "An UI Designer"],
-            typeSpeed: 100,
-            backSpeed: 100,
-            loop: true
-        })
-    </script>
-
-    <!--js script for Sticky nav bar-->
-
-    <section class="banner"></section>
-
-    <script type="text/javascript">
-        var lastScrollTop = 0;
-        navbar = document.getElementById("navbar");
-        window.addEventListener("scroll", function(){
-            var  scrollTop = window.pageYOffset || document
-            .documentElement.scrollTop;
-            if (scrollTop > lastScrollTop){
-                navbar.style.top="-80px";
-            }else{
-                navbar.style.top="0";
-            }
-            lastScrollTop = scrollTop;
-        })
-    </script>
-
-    <!--About section-->
-
-    <div id="about">
-        
-        <div class="container">
-            <div class="row">
-                <div class="about-col-1">
-                    <img src="Images/Image-1.jpg" alt="">
-                    
-                </div>
-                <div class="about-col-2">
-                    <h1 class="sub-title"> About me</h1>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea 
-                        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore 
-                        eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia 
-                        deserunt mollit anim id est laborum.</p>
-
-                        <div class="tab-titles">
-                            <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                            <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                            <p class="tab-links" onclick="opentab('education')">Education</p>
-                        </div>
-                        <div class="tab-contents active-tab" id="skills">
-                            <ul>
-                                <li><span>UI\UX</span><br>Designing Web\App interfaces</li>
-                                <li><span>Web Development</span><br>Designing Web\App interfaces</li>
-                                <li><span>App development</span><br>Designing Web\App interfaces</li>
-                            </ul>
-                        </div>
-                        <div class="tab-contents" id="experience">
-                            <ul>
-                                <li><span>2022-current</span><br>Designing Web\App interfaces</li>
-                                <li><span>2019-2021</span><br>Designing Web\App interfaces</li>
-                                <li><span>2017-2019</span><br>Designing Web\App interfaces</li>
-                            </ul>
-                        </div>
-                        <div class="tab-contents" id="education">
-                            <ul>
-                                <li><span>2018</span><br>PML teriary Education</li>
-                                <li><span>2017</span><br>Corsera online</li>
-                                <li><span>2016</span><br>Freelancer for front-end developer</li>
-                            </ul>
-                        </div>
-            </div>
-                
-            </div>
+    <!-- ============ SHOWREEL ============ -->
+    <section class="reel wrap" id="reel">
+      <div class="sec-head reveal">
+        <p class="sec-head__num mono">00 / Showreel</p>
+        <h2 class="sec-head__title">The reel<span class="jp" lang="ja">見本</span></h2>
+        <p class="sec-head__lede">Ninety seconds of cuts, grades and motion. Grab some headphones.</p>
+      </div>
+      <button class="reel__frame reveal" data-play-reel data-cursor="play" aria-label="Play showreel">
+        <div class="reel__poster" data-reel-poster>
+          <div class="reel__poster-art">
+            <span class="reel__poster-sun"></span>
+            <span class="reel__poster-title">Showreel<em data-year>2026</em></span>
+          </div>
         </div>
-    </div>
+        <span class="reel__play"><svg class="ic"><use href="#i-play"/></svg></span>
+        <span class="reel__bar mono">
+          <span>REEL_FINAL_v7.mp4</span>
+          <span class="reel__scrub"><i></i></span>
+          <span data-bind="showreel.length">01:24</span>
+        </span>
+        <span class="reel__corners"></span>
+      </button>
+    </section>
 
-     <!------js code for onclick function------>
+    <!-- ============ WORK ============ -->
+    <section class="work wrap" id="work">
+      <div class="sec-head reveal">
+        <p class="sec-head__num mono">01 / Selected work</p>
+        <h2 class="sec-head__title">Work<span class="jp" lang="ja">作品</span></h2>
+        <p class="sec-head__lede">Click any project to watch it and see the breakdown.</p>
+      </div>
+      <div class="filters reveal" role="tablist" aria-label="Filter projects" data-filters></div>
+      <div class="work__grid" data-work></div>
+    </section>
 
-    <script>
-        
-        var tablinks = document.getElementsByClassName("tab-links");
-        var tabcontents = document.getElementsByClassName("tab-contents");
-
-        function opentab(tabname){
-            for(tablink of tablinks){
-                tablink.classList.remove("active-link");
-            }
-            for(tabcontent of tabcontents){
-                tabcontent.classList.remove("active-tab");
-            }
-            event.currentTarget.classList.add("active-link");
-            document.getElementById(tabname).classList.add("active-tab");
-        }
-
-    </script> 
-
-    <!--Services section-->
-    
-    <div id="services">
-        <div class="container">
-            <h1 class="sub-titile">My Services</h1>
-
-            <div class="services-list">
-
-                <div>
-                    <i class="fa-solid fa-code"></i>
-                    <h2>Web Design</h2>
-                    <P>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco 
-                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate 
-                        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
-                        sunt in culpa qui officia deserunt mollit anim id est laborum
-                </P>
-                <a href="services.html">Learn more</a>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-pen-nib"></i>
-                    <h2>UI\UX</h2>
-                    <P>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco 
-                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate 
-                        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
-                        sunt in culpa qui officia deserunt mollit anim id est laborum
-                </P>
-                <a href="services.html">Learn more</a>
-                </div>
-
-                <div>
-                    <i class="fa-brands fa-android"></i>
-                    <h2>App Design</h2>
-                    <P>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco 
-                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate 
-                        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
-                        sunt in culpa qui officia deserunt mollit anim id est laborum
-                </P>
-                <a href="services.html">Learn more</a>
-                </div>
-
-            </div>
-            
+    <!-- ============ SHORTS ============ -->
+    <section class="shorts" id="shorts">
+      <div class="wrap shorts__head">
+        <div class="sec-head reveal">
+          <p class="sec-head__num mono">02 / Short-form</p>
+          <h2 class="sec-head__title">Shorts<span class="jp" lang="ja">縦型</span></h2>
+          <p class="sec-head__lede">Vertical edits built to stop the scroll on Shorts, Reels and TikTok.</p>
         </div>
-    </div>
-
-    <!--Portfolio section-->
-
-    <div id="portfolio">
-        
-        <div class="container">
-            <h1 class="sub-titile">My Work</h1>
-            
-            <div class="work-list">
-                <div class="work">
-                    <img src="Images/work1.jpg"> 
-                    
-                    <div class="layer">
-                        <h3>Social Media App</h3>
-                        <p>Get the best social media apps, save your effort, time, and storage space on your phone.  </p>
-
-                        <a href="gallery.html"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <div class="work">
-                    <img src="Images/work2.jpg">  
-                    <div class="layer">
-                        <h3>Music App</h3>
-                        <p>Get the best social media apps, save your effort, time, and storage space on your phone.  </p>
-
-                        <a href="gallery.html"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>  
-                </div>
-                <div class="work">
-                    <img src="Images/work3.jpg">
-                    <div class="layer">
-                        <h3>Online Shopping App</h3>
-                        <p>Get the best social media apps, save your effort, time, and storage space on your phone.  </p>
-
-                        <a href="gallery.html"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>    
-                </div>
-            </div>
-            <a href="gallery.html" class="btn">See more</a>
-
+        <div class="shorts__nav">
+          <button class="icon-btn" data-shorts-prev aria-label="Previous"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button class="icon-btn" data-shorts-next aria-label="Next"><svg class="ic"><use href="#i-right"/></svg></button>
         </div>
-    </div>
+      </div>
+      <div class="shorts__track" data-shorts data-cursor="drag"></div>
+    </section>
 
-    <!--Contact section-->   
-     
-    <div id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="contact-left">
-                    <h1 class="sub-title">Contact Me</h1>
-                    <p><i class="fa-solid fa-paper-plane"></i>Jasongatws125@gmail.com</p>
-                    <p><i class="fa-solid fa-phone"></i>+230 58085182</p>
-                    <div class="social-icons">
-                        <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://twitter.com/?lang=en"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin"></i></a>
-                    </div>
+    <!-- ============ STORY / TIMELINE ============ -->
+    <section class="story wrap" id="story">
+      <div class="sec-head reveal">
+        <p class="sec-head__num mono">03 / About</p>
+        <h2 class="sec-head__title">The story so far<span class="jp" lang="ja">物語</span></h2>
+        <p class="sec-head__lede">My journey, cut like an edit. Drag the playhead or hit play.</p>
+      </div>
 
-                </div>
-                <div class="contact-right">
-                    <form>
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                    <button type="submit" class="btn btn2">submit</button>
-                </form>
-                </div>
+      <div class="nle reveal">
+        <div class="nle__monitors">
+          <div class="panel source">
+            <div class="panel__bar mono"><span>Source: about_me.txt</span><span class="dots"><i></i><i></i><i></i></span></div>
+            <div class="source__body">
+              <div class="source__portrait" data-portrait><img src="assets/img/logo.png" alt="" width="120" height="120"></div>
+              <p class="source__text" data-bind="about">I'm a video editor and content creator.</p>
+              <p class="source__meta mono"><span data-bind="location">Mauritius</span> · <span data-bind="handle">@man1n</span></p>
             </div>
+          </div>
+          <div class="panel program">
+            <div class="panel__bar mono"><span>Program: my_story_final</span><span data-story-tc>00:00:00:00</span></div>
+            <div class="program__screen" data-monitor aria-live="polite">
+              <span class="program__kanji" lang="ja" data-m-kanji>始</span>
+              <span class="program__year" data-m-year>2019</span>
+              <h3 class="program__title" data-m-title>First cut</h3>
+              <p class="program__text" data-m-text></p>
+              <span class="program__safe" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
-    <div class="copyright">
-        <p> © 2022 J.Gates Software - Software Development Company. All rights reserved </p>
+
+        <div class="nle__bar">
+          <button class="icon-btn icon-btn--red" data-story-play aria-label="Play timeline"><svg class="ic"><use href="#i-play"/></svg></button>
+          <span class="mono nle__hint">Drag the playhead · ← → to jump between clips · Space to play</span>
+          <span class="mono nle__zoom">Sequence 01 · 24 fps</span>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline" data-timeline tabindex="0" role="slider" aria-label="Story timeline" data-cursor="drag">
+            <div class="timeline__labels mono" aria-hidden="true"><span></span><span>V2</span><span>V1</span><span>A1</span></div>
+            <div class="timeline__area">
+              <div class="timeline__ruler mono" data-ruler></div>
+              <div class="timeline__track" data-track="V2"></div>
+              <div class="timeline__track" data-track="V1"></div>
+              <div class="timeline__track timeline__track--audio" data-track="A1"><svg class="wave" data-wave preserveAspectRatio="none"></svg></div>
+              <div class="playhead" data-playhead><span class="playhead__head"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLKIT ============ -->
+    <section class="toolkit wrap" id="toolkit">
+      <div class="sec-head reveal">
+        <p class="sec-head__num mono">04 / Toolkit</p>
+        <h2 class="sec-head__title">The toolkit<span class="jp" lang="ja">道具</span></h2>
+        <p class="sec-head__lede">Tap a key, or press it on your keyboard.</p>
+      </div>
+      <div class="toolkit__body reveal">
+        <div class="lcd" aria-live="polite">
+          <span class="lcd__key mono" data-lcd-key>P</span>
+          <div>
+            <p class="lcd__name" data-lcd-name>Premiere Pro</p>
+            <p class="lcd__note" data-lcd-note></p>
+          </div>
+        </div>
+        <div class="keys" data-keys></div>
+      </div>
+    </section>
+
+    <!-- ============ COLOR GRADE ============ -->
+    <section class="grade wrap" id="grade">
+      <div class="sec-head reveal">
+        <p class="sec-head__num mono">05 / Color</p>
+        <h2 class="sec-head__title">Grade it<span class="jp" lang="ja">色彩</span></h2>
+        <p class="sec-head__lede">Flat LOG footage on the left, the finished look on the right. Drag to compare, then pick a look.</p>
+      </div>
+      <div class="grade__stage reveal" data-grade data-cursor="drag">
+        <div class="grade__img grade__img--log" data-grade-log></div>
+        <div class="grade__img grade__img--graded" data-grade-graded><div class="grade__tint" data-grade-tint></div></div>
+        <span class="grade__tag grade__tag--l mono">S-LOG3 · Ungraded</span>
+        <span class="grade__tag grade__tag--r mono" data-grade-name>Teal &amp; Orange</span>
+        <div class="grade__handle" data-grade-handle><span><svg class="ic"><use href="#i-left"/></svg><svg class="ic"><use href="#i-right"/></svg></span></div>
+        <input class="grade__range" type="range" min="0" max="100" value="50" aria-label="Compare ungraded and graded" data-grade-range>
+      </div>
+      <div class="looks reveal" role="radiogroup" aria-label="Color looks" data-looks></div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services wrap" id="services">
+      <div class="sec-head reveal">
+        <p class="sec-head__num mono">06 / Services</p>
+        <h2 class="sec-head__title">What I do<span class="jp" lang="ja">仕事</span></h2>
+        <p class="sec-head__lede">From raw footage to ready-to-post, or any part in between.</p>
+      </div>
+      <div class="services__grid" data-services></div>
+
+      <div class="queue reveal" data-queue>
+        <div class="panel__bar mono"><span>Render queue · How we work together</span><span data-queue-status>0 / 5 complete</span></div>
+        <ol class="queue__list" data-queue-list></ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact wrap" id="contact">
+      <div class="contact__left reveal">
+        <p class="sec-head__num mono">07 / Contact</p>
+        <h2 class="contact__title">Let's make something people <em>finish watching.</em></h2>
+        <div class="contact__lines">
+          <div class="contact__line">
+            <svg class="ic"><use href="#i-mail"/></svg>
+            <a href="mailto:Jasongatws125@gmail.com" data-email>Jasongatws125@gmail.com</a>
+            <button class="icon-btn icon-btn--sm" data-copy-email aria-label="Copy email address"><svg class="ic"><use href="#i-copy"/></svg></button>
+          </div>
+          <div class="contact__line" data-phone-line>
+            <svg class="ic"><use href="#i-call"/></svg>
+            <a href="tel:+23058085182" data-phone>+230 58085182</a>
+          </div>
+        </div>
+        <div class="socials" data-socials></div>
+        <p class="contact__clock mono"><span class="status__dot"></span><span data-clock>--:--</span> in <span data-bind="location">Mauritius</span></p>
+      </div>
+
+      <form class="export reveal" data-form novalidate>
+        <div class="panel__bar mono"><span>Export: new_project.mp4</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="export__body">
+          <div class="field-row">
+            <label class="field"><span class="field__label mono">Your name</span><input name="name" type="text" autocomplete="name" required placeholder="Jane Doe"></label>
+            <label class="field"><span class="field__label mono">Email</span><input name="email" type="email" autocomplete="email" required placeholder="jane@studio.com"></label>
+          </div>
+          <fieldset class="field">
+            <legend class="field__label mono">Format · what do you need?</legend>
+            <div class="chips" data-types></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field__label mono">Bitrate · budget</legend>
+            <div class="chips" data-budgets></div>
+          </fieldset>
+          <label class="field"><span class="field__label mono">Notes</span><textarea name="message" rows="4" required placeholder="Tell me about the project, references, deadline…"></textarea></label>
+          <p class="export__error mono" data-form-error role="alert"></p>
+          <button type="submit" class="export__btn" data-export>
+            <span class="export__fill"></span>
+            <span class="export__label">Export &amp; send</span>
+            <span class="export__pct mono">H.264 · 4K</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__big" data-footer-big aria-hidden="true"><span data-bind="name">Jason Gates</span><span class="footer__big-fill" data-bind="name">Jason Gates</span></div>
+    <div class="footer__bar wrap">
+      <p class="mono">© <span data-year></span> <span data-bind="name">Jason Gates</span> · Cut in <span data-bind="location">Mauritius</span></p>
+      <div class="socials socials--sm" data-socials></div>
+      <a href="#top" class="mono footer__top">Return to 00:00:00:00 ↑</a>
     </div>
+  </footer>
+
+  <!-- HUD: scroll timecode -->
+  <a href="#top" class="hud mono" aria-label="Back to top"><svg class="ic"><use href="#i-play"/></svg><span data-hud>00:00:00:00</span></a>
+  <div class="draft mono" data-draft hidden><i></i>Draft cut · sample content</div>
+  <div class="toast mono" data-toast role="status" aria-live="polite"></div>
+
+  <!-- ============ PLAYER MODAL ============ -->
+  <dialog class="modal" data-modal aria-label="Project">
+    <div class="modal__inner">
+      <button class="modal__close icon-btn" data-modal-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+      <div class="modal__player" data-modal-player></div>
+      <div class="modal__info" data-modal-info></div>
     </div>
-    
+  </dialog>
+
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.leader,.cursor,.cursor-dot{display:none!important}</style></noscript>
 </body>
-
 </html>
