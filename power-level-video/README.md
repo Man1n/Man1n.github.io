@@ -11,11 +11,26 @@ through the light novel to its final volume 23, where Rimuru absorbs Luvelgé
 The bar for the new stage climbs, the number counts up, the screen flashes on
 impact, and the old stage's bar shrinks once it is overtaken.
 
+### Second video: Rimuru's subordinates ranking
+
+`TempestSubordinates` ranks 26 of Rimuru's subordinates weakest → strongest
+(Gobta → Zegion) by their **official EP** from the light novel (Tensura wiki,
+"Existence value / Known EP list"); the top banner shows which volume each
+number comes from. Same engine, different dataset: `src/data/subordinates.ts`.
+
+```bash
+python3 scripts/beats.py public/music/like-flames.mp3 \
+  --stages src/data/subordinates.ts --out src/data/schedule-subordinates.json \
+  --drop-stage shion --anchor moss=123.0 --anchor shion=189.3 --anchor zegion=234.8
+npx remotion render TempestSubordinates out/tempest-subordinates-ranking.mp4
+```
+
 ## Edit the content
 
 | What | Where |
 |---|---|
-| Stages, names, power numbers, art, arc labels | `src/data/stages.ts` |
+| Stages, names, power numbers, art, arc labels | `src/data/stages.ts` (Rimuru), `src/data/subordinates.ts` (ranking) |
+| Per-video titles, music, intro art | `src/data/datasets.ts` |
 | Tier badges (colours / wording) | `src/data/tiers.ts` |
 | Title text, music file, music offset | `src/data/config.ts` |
 | Pacing (frames per step, impact timing) | `src/data/timing.ts` |

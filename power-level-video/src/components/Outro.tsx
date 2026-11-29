@@ -1,8 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile } from "remotion";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
-import { STAGES } from "../data/stages";
-import { OUTRO_HEADLINE, SONG_CREDIT } from "../data/config";
+import { useDataset } from "../data/datasets";
 import { TIERS } from "../data/tiers";
 import { FPS } from "../data/timing";
 import { formatPower } from "./PowerBar";
@@ -10,12 +9,16 @@ import { ArrowSymbol, InfinitySymbol } from "./Symbols";
 
 // Final card: every stage on a log-scale strip, then the total growth.
 export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
+  const { stages: STAGES, outroHeadline: OUTRO_HEADLINE, songCredit: SONG_CREDIT } = useDataset();
   const fadeIn = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: "clamp" });
-  const first = STAGES[0].value;
+  const firstStage = STAGES[0];
+  const first = firstStage.value;
   const lastStage = STAGES[STAGES.length - 1];
   const last = lastStage.value;
-  const lastText = lastStage.infinite ? "infinite" : formatPower(last);
+  const lastText = lastStage.infinite ? "infinite" : formatPower(last) + (lastStage.plus ? "+" : "");
   const maxLog = Math.log10(last);
+  // log axis starts one decade below the smallest value so differences show
+  const baseLog = Math.floor(Math.log10(Math.min(...STAGES.map((x) => x.value)))) - 1;
   const chartL = 160;
   const chartW = 1600;
   const colW = chartW / STAGES.length;
@@ -94,7 +97,7 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
           opacity: interpolate(frame, [80, 92], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >
-        from Satoru Mikami ({formatPower(first)}) to {lastStage.name} ({lastText}) · bars on log scale
+        from {firstStage.name} ({formatPower(first)}) to {lastStage.name} ({lastText}) · bars on log scale
       </div>
       {STAGES.map((s, i) => {
         const appear = interpolate(frame, [10 + i * 2.2, 22 + i * 2.2], [0, 1], {
@@ -102,7 +105,7 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
           extrapolateRight: "clamp",
           easing: Easing.out(Easing.cubic),
         });
-        const h = (Math.max(Math.log10(s.value), 0.2) / maxLog) * chartH * appear;
+        const h = ((Math.log10(s.value) - baseLog) / (maxLog - baseLog)) * chartH * appear;
         const t = TIERS[s.tier];
         const x = chartL + i * colW;
         return (

@@ -2,6 +2,7 @@ import React from "react";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
 import type { Stage } from "../data/stages";
 import { TIERS } from "../data/tiers";
+import { useDataset } from "../data/datasets";
 import { InfinitySymbol } from "./Symbols";
 
 export const NamePlate: React.FC<{
@@ -12,7 +13,14 @@ export const NamePlate: React.FC<{
   slide: number; // px offset while entering
 }> = ({ stage, index, side, opacity, slide }) => {
   const t = TIERS[stage.tier];
+  const { stages, labelStyle } = useDataset();
   const left = side === "left";
+  const label =
+    labelStyle === "rank"
+      ? `RANK #${stages.length - index}`
+      : index === 0
+        ? "START"
+        : `STAGE ${String(index).padStart(2, "0")}`;
   return (
     <div
       style={{
@@ -39,7 +47,7 @@ export const NamePlate: React.FC<{
           clipPath: "polygon(6% 0, 100% 0, 94% 100%, 0 100%)",
         }}
       >
-        {index === 0 ? "START" : `STAGE ${String(index).padStart(2, "0")}`}
+        {label}
       </div>
       <div
         style={{

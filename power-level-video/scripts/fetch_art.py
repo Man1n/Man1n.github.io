@@ -53,6 +53,33 @@ ART = {
     "true-dragon": "Rimuru_Tempest_True_Dragon_LN.png",
     "ln-vol19": "LN_Rimuru_Vol_19.png",
     "rimuru-shizu": "Rimuru_and_Shizue_Anime.png",
+    # ---- subordinates ranking ----
+    "sub-gobta": "Gobta_LN_Rendered.png",
+    "sub-hakurou": "Hakurou_-White_Slash-.png",
+    "sub-souka": "SoukaManga.png",
+    "sub-zonda": "Zonda_Anime.png",
+    "sub-venom": "Venom.png",
+    "sub-treyni": "Treyni_-The_Spider_Witch-.png",
+    "sub-agera": "Agera_LN.png",
+    "sub-esprit": "Esprit_LN.png",
+    "sub-adalmann": "Adalman_-Wight_King-_Clean_Version.png",
+    "sub-veyron": "Veyron_Anime.png",
+    "sub-venti": "Venti_LN.png",
+    "sub-gabiru": "Gabiru_-The_Badlands_Dragonewt-.png",
+    "sub-souei": "Souei_-Spy_in_the_Shadows-.png",
+    "sub-moss": "Moss_LN.png",
+    "sub-apito": "Divine_Apito_LN.png",
+    "sub-kumara": "Kumara_Human_(Adult)_LN.png",
+    "sub-beretta": "Beretta_-Arch_Golem-.png",
+    "sub-geld": "Geld_Uniform_Anime.png",
+    "sub-ultima": "Ultima_LN.png",
+    "sub-testarossa": "Testarossa_LN.png",
+    "sub-shion": "Shion_-The_Purple_Ogre_General-_Clean_Version.png",
+    "sub-ranga": "Ranga_-Tempest_Star_Wolf-.png",
+    "sub-carrera": "Carrera_LN.png",
+    "sub-diablo": "Diablo_-The_Black_Progenitor-.png",
+    "sub-benimaru": "Benimaru_-Samurai_General_of_Hellfire-.png",
+    "sub-zegion": "LN_13_09.png",
 }
 
 
@@ -78,7 +105,7 @@ def resolve_urls(files):
 
 # Images that ship on a solid white page: the white connected to the border
 # is flood-filled out so only the line art remains.
-WHITE_BACKGROUND = {"satoru", "true-dragon"}
+WHITE_BACKGROUND = {"satoru", "true-dragon", "sub-zegion"}
 
 
 def knock_out_white(im: Image.Image) -> Image.Image:

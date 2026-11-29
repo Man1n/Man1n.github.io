@@ -27,9 +27,9 @@ OUTRO_S = 7.0
 MIN_STEP_S = 3.2
 
 
-def stage_ids():
-    src = (ROOT / "src/data/stages.ts").read_text()
-    return re.findall(r'^\s*id: "([^"]+)"', src, flags=re.M)
+def stage_ids(path):
+    src = (ROOT / path).read_text()
+    return re.findall(r'id: "([^"]+)"', src)
 
 
 def detect_drop(y, sr, lo, hi):
@@ -54,11 +54,13 @@ def main():
     ap.add_argument("--drop", type=float, help="force the drop time in seconds")
     ap.add_argument("--intro", type=float, default=4.0, help="title card length (seconds, snapped to a beat)")
     ap.add_argument("--drop-stage", default="awakening", help="stage id that should hit on the drop")
+    ap.add_argument("--stages", default="src/data/stages.ts", help="stage list file (default: Rimuru)")
+    ap.add_argument("--out", default="src/data/schedule.json", help="schedule JSON to write")
     ap.add_argument("--anchor", action="append", metavar="STAGE=SECONDS",
                     help="pin a stage's impact to a moment in the song (repeatable); overrides --drop")
     args = ap.parse_args()
 
-    ids = stage_ids()
+    ids = stage_ids(args.stages)
     steps = len(ids) - 1
     y, sr = librosa.load(args.audio, sr=22050, mono=True)
     song_len = len(y) / sr
@@ -152,7 +154,7 @@ def main():
             "drop_stage": args.drop_stage,
         },
     }
-    out = ROOT / "src/data/schedule.json"
+    out = ROOT / args.out
     out.write_text(json.dumps(schedule, indent=2) + "\n")
     lens = np.diff(step_starts + [outro_start]) / FPS
     print(f"tempo ≈ {tempo:.1f} BPM, {len(beats)} beats, song {song_len:.1f}s, video {total / FPS:.1f}s")

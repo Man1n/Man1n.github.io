@@ -15,35 +15,26 @@ import { Intro } from "./components/Intro";
 import { Outro } from "./components/Outro";
 import { BAR_W, BASELINE, MAX_BAR_H, PowerBar } from "./components/PowerBar";
 import { TierBadge } from "./components/TierBadge";
-import { MUSIC_FILE, MUSIC_OFFSET_SECONDS } from "./data/config";
-import { STAGES } from "./data/stages";
+import { DATASETS, DatasetContext, useDataset, type DatasetId } from "./data/datasets";
 import { TIERS } from "./data/tiers";
-import {
-  FPS,
-  IMPACT,
-  RISE_LEN,
-  RISE_START,
-  SCHEDULE,
-  STEP_COUNT,
-  TRANS,
-  stepLength,
-} from "./data/timing";
+import { FPS, IMPACT, RISE_LEN, RISE_START, TRANS, stepLength, type Schedule } from "./data/timing";
 
 const LEFT_BAR_X = 960 - 15 - BAR_W;
 const RIGHT_BAR_X = 960 + 15;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const currentStep = (frame: number) => {
+const currentStep = (schedule: Schedule, frame: number) => {
   let i = 0;
-  while (i + 1 < STEP_COUNT && frame >= SCHEDULE.stepStarts[i + 1]) i++;
+  while (i + 1 < schedule.stepStarts.length && frame >= schedule.stepStarts[i + 1]) i++;
   return i;
 };
 
 const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }) => {
-  const L = STAGES[i];
-  const R = STAGES[i + 1];
-  const O = i > 0 ? STAGES[i - 1] : null; // outgoing (previous left)
-  const len = stepLength(i);
+  const { stages, schedule } = useDataset();
+  const L = stages[i];
+  const R = stages[i + 1];
+  const O = i > 0 ? stages[i - 1] : null; // outgoing (previous left)
+  const len = stepLength(schedule, i);
 
   const t = interpolate(f, [0, TRANS], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const riseP = interpolate(f, [RISE_START, RISE_START + RISE_LEN], [0, 1], clamp);
@@ -108,14 +99,28 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
       {O ? (
         <>
           <Character stage={O} x={LEFT_X - 700 * t} frame={frame} opacity={1 - t} dim={0.3} />
-          <PowerBar x={LEFT_BAR_X} height={hOf(O.value) * (1 - t)} value={O.value} tier={O.tier} opacity={1 - t} />
+          <PowerBar
+            x={LEFT_BAR_X}
+            height={hOf(O.value) * (1 - t)}
+            value={O.value}
+            suffix={O.plus ? "+" : ""}
+            tier={O.tier}
+            opacity={1 - t}
+          />
         </>
       ) : null}
 
       <Character stage={L} x={movingX} frame={frame} dim={0.12} />
       <Character stage={R} x={incomingX} frame={frame} bump={bump} />
 
-      <PowerBar x={leftBarX} height={hOf(L.value)} value={L.value} tier={L.tier} opacity={O ? 1 : t} />
+      <PowerBar
+        x={leftBarX}
+        height={hOf(L.value)}
+        value={L.value}
+        suffix={L.plus ? "+" : ""}
+        tier={L.tier}
+        opacity={O ? 1 : t}
+      />
       {f >= RISE_START ? (
         <PowerBar
           x={RIGHT_BAR_X}
@@ -123,7 +128,8 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
           value={cur}
           tier={R.tier}
           glow={glow}
-          display={R.infinite && sinceImpact >= 0 ? "∞" : undefined}
+          suffix={R.plus && sinceImpact >= 0 ? "+" : ""}
+          infinity={R.infinite && sinceImpact >= 0}
         />
       ) : null}
 
@@ -154,21 +160,31 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
   );
 };
 
-export const PowerLevel: React.FC = () => {
-  const frame = useCurrentFrame();
-  const inIntro = frame < SCHEDULE.intro;
-  const inOutro = frame >= SCHEDULE.outroStart;
-  const i = currentStep(Math.max(frame, SCHEDULE.intro));
-  const f = frame - SCHEDULE.stepStarts[i];
+export const PowerLevel: React.FC<{ dataset: DatasetId }> = ({ dataset }) => {
+  const data = DATASETS[dataset];
+  return (
+    <DatasetContext.Provider value={data}>
+      <PowerLevelInner />
+    </DatasetContext.Provider>
+  );
+};
 
-  const scene = inIntro ? STAGES[1].scene : STAGES[i + 1].scene;
-  const prevScene = inIntro ? null : STAGES[Math.max(i, 1)].scene;
+const PowerLevelInner: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { stages, schedule, music, musicOffset } = useDataset();
+  const inIntro = frame < schedule.intro;
+  const inOutro = frame >= schedule.outroStart;
+  const i = currentStep(schedule, Math.max(frame, schedule.intro));
+  const f = frame - schedule.stepStarts[i];
+
+  const scene = inIntro ? stages[1].scene : stages[i + 1].scene;
+  const prevScene = inIntro ? null : stages[Math.max(i, 1)].scene;
   const mix = interpolate(f, [0, 20], [0, 1], clamp);
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Background
-        scene={inOutro ? STAGES[STAGES.length - 1].scene : scene}
+        scene={inOutro ? stages[stages.length - 1].scene : scene}
         prevScene={inOutro ? null : prevScene}
         mix={mix}
         frame={frame}
@@ -176,17 +192,15 @@ export const PowerLevel: React.FC = () => {
       {!inIntro ? (
         <AbsoluteFill
           style={{
-            opacity: inOutro ? interpolate(frame - SCHEDULE.outroStart, [0, 14], [1, 0], clamp) : 1,
+            opacity: inOutro ? interpolate(frame - schedule.outroStart, [0, 14], [1, 0], clamp) : 1,
           }}
         >
-          <Step i={i} f={inOutro ? stepLength(i) - 1 : f} frame={frame} />
+          <Step i={i} f={inOutro ? stepLength(schedule, i) - 1 : f} frame={frame} />
         </AbsoluteFill>
       ) : null}
-      {inIntro || frame < SCHEDULE.intro + 1 ? <Intro frame={frame} length={SCHEDULE.intro} /> : null}
-      {inOutro ? <Outro frame={frame - SCHEDULE.outroStart} /> : null}
-      {MUSIC_FILE ? (
-        <Audio src={staticFile(MUSIC_FILE)} trimBefore={Math.round(MUSIC_OFFSET_SECONDS * FPS)} />
-      ) : null}
+      {inIntro ? <Intro frame={frame} length={schedule.intro} /> : null}
+      {inOutro ? <Outro frame={frame - schedule.outroStart} /> : null}
+      {music ? <Audio src={staticFile(music)} trimBefore={Math.round(musicOffset * FPS)} /> : null}
     </AbsoluteFill>
   );
 };

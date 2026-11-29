@@ -17,6 +17,9 @@ export type TierId =
   | "octagram"
   | "peak"
   | "specialS"
+  | "greaterMajin"
+  | "trueDemonLord"
+  | "divinity"
   | "trueDragon"
   | "catastrophe"
   | "creator"
@@ -151,6 +154,33 @@ export const TIERS: Record<TierId, Tier> = {
     badgeFrom: "#00566f",
     badgeTo: "#002330",
     glow: "#7af4ff",
+  },
+  greaterMajin: {
+    label: "GREATER",
+    accent: "MAJIN",
+    barTop: "#a8f0b8",
+    barBottom: "#2f9e57",
+    badgeFrom: "#1d5634",
+    badgeTo: "#0d2b19",
+    glow: "#8ff0ad",
+  },
+  trueDemonLord: {
+    label: "TRUE DEMON LORD",
+    accent: "CLASS",
+    barTop: "#e19bff",
+    barBottom: "#7a00d9",
+    badgeFrom: "#4a0a85",
+    badgeTo: "#1f0338",
+    glow: "#d77bff",
+  },
+  divinity: {
+    label: "DIVINITY",
+    accent: "LEVEL",
+    barTop: "#fff3a6",
+    barBottom: "#e6a800",
+    badgeFrom: "#7a5800",
+    badgeTo: "#3a2900",
+    glow: "#ffd84a",
   },
   specialS: {
     label: "SPECIAL",

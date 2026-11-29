@@ -16,13 +16,14 @@ export const PowerBar: React.FC<{
   tier: TierId;
   opacity?: number;
   glow?: number; // 0..1 extra glow (impact)
-  display?: string; // overrides the number (e.g. "∞")
-}> = ({ x, height, value, tier, opacity = 1, glow = 0, display }) => {
+  suffix?: string; // e.g. "+" for lower bounds
+  infinity?: boolean; // draw ∞ instead of the number
+}> = ({ x, height, value, tier, opacity = 1, glow = 0, suffix = "", infinity = false }) => {
   const t = TIERS[tier];
   const h = Math.max(0, height);
-  const text = display ?? formatPower(value);
+  const text = formatPower(value) + suffix;
   // Long numbers may overhang the bar a little (Anton is ~0.47em per glyph).
-  const fontSize = display ? 190 : Math.min(88, (BAR_W + 50) / (text.length * 0.47));
+  const fontSize = infinity ? 190 : Math.min(88, (BAR_W + 50) / (text.length * 0.47));
   const inside = h > fontSize * 1.9;
   const textTop = inside
     ? BASELINE - h + Math.min(Math.max(h * 0.33, 34), 250) - fontSize / 2
@@ -86,7 +87,7 @@ export const PowerBar: React.FC<{
           letterSpacing: 1,
         }}
       >
-        {display === "∞" ? <InfinitySymbol size={130} /> : text}
+        {infinity ? <InfinitySymbol size={130} /> : text}
       </div>
     </div>
   );

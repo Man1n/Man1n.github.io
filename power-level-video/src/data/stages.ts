@@ -22,6 +22,7 @@ export type Stage = {
   scale?: number; // display-size multiplier (slimes are small)
   scene: SceneId;
   infinite?: boolean; // final stage: count up, then show "∞"
+  plus?: boolean; // value is a lower bound: show "30,000,000+"
 };
 
 export const STAGES: Stage[] = [
