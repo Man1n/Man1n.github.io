@@ -1,11 +1,7 @@
 export const FPS = 30;
 
-// Inside a step (frames, relative to the step start). One "step" shows
-// stage[i] (left) against stage[i+1] (right).
-export const TRANS = 18; // characters / bars slide into place
-export const RISE_START = 18; // right bar starts climbing
-export const RISE_LEN = 54; // climb + count-up duration
-export const IMPACT = RISE_START + RISE_LEN; // flash, shake, badge pop
+// One "step" shows stage[i] (left) against stage[i+1] (right); its inner
+// timing (slide-in, climb, impact) is the dataset's `pace`.
 
 export type Schedule = {
   intro: number; // frames of the title card

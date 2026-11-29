@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile } from "remotion";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
-import { useDataset } from "../data/datasets";
+import { useDataset, useLayout } from "../data/datasets";
 import { TIERS } from "../data/tiers";
 import { FPS } from "../data/timing";
 import { formatPower } from "./PowerBar";
@@ -10,6 +10,9 @@ import { ArrowSymbol, InfinitySymbol } from "./Symbols";
 // Final card: every stage on a log-scale strip, then the total growth.
 export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
   const { stages: STAGES, outroHeadline: OUTRO_HEADLINE, songCredit: SONG_CREDIT } = useDataset();
+  const lay = useLayout();
+  const P = lay.portrait;
+  const top0 = P ? 300 : 60; // headline block
   const fadeIn = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: "clamp" });
   const firstStage = STAGES[0];
   const first = firstStage.value;
@@ -19,11 +22,11 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
   const maxLog = Math.log10(last);
   // log axis starts one decade below the smallest value so differences show
   const baseLog = Math.floor(Math.log10(Math.min(...STAGES.map((x) => x.value)))) - 1;
-  const chartL = 160;
-  const chartW = 1600;
+  const chartL = P ? 70 : 160;
+  const chartW = P ? lay.width - 140 : 1600;
   const colW = chartW / STAGES.length;
-  const chartBottom = 1010;
-  const chartH = 420;
+  const chartBottom = P ? 1560 : 1010;
+  const chartH = P ? 700 : 420;
   const head = spring({ frame: frame - 6, fps: FPS, config: { damping: 12 } });
   const total = interpolate(frame, [70, 120], [0, last / first], {
     extrapolateLeft: "clamp",
@@ -37,11 +40,11 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
       <div
         style={{
           position: "absolute",
-          top: 60,
+          top: top0,
           width: "100%",
           textAlign: "center",
           fontFamily: NUMBER_FONT,
-          fontSize: 96,
+          fontSize: P ? 84 : 96,
           color: "white",
           WebkitTextStroke: "4px #000",
           paintOrder: "stroke fill",
@@ -60,7 +63,7 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
       <div
         style={{
           position: "absolute",
-          top: 190,
+          top: top0 + (P ? 115 : 130),
           width: "100%",
           textAlign: "center",
           fontFamily: LABEL_FONT,
@@ -84,13 +87,14 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
       <div
         style={{
           position: "absolute",
-          top: 270,
-          width: "100%",
+          top: top0 + (P ? 190 : 210),
+          left: P ? 50 : 0,
+          width: P ? lay.width - 100 : "100%",
           textAlign: "center",
           fontFamily: LABEL_FONT,
           fontStyle: "italic",
           fontWeight: 800,
-          fontSize: 32,
+          fontSize: P ? 30 : 32,
           color: "#e8e8e8",
           WebkitTextStroke: "1.5px #000",
           paintOrder: "stroke fill",
@@ -125,10 +129,10 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
               src={staticFile(`characters/${s.image}`)}
               style={{
                 position: "absolute",
-                left: x + colW / 2 - 30,
-                top: chartBottom - h - 66,
-                width: 60,
-                height: 60,
+                left: x + colW / 2 - Math.min(colW, 90) / 2,
+                top: chartBottom - h - Math.min(colW, 90) - 6,
+                width: Math.min(colW, 90),
+                height: Math.min(colW, 90),
                 objectFit: "contain",
                 opacity: appear,
                 filter: "drop-shadow(0 2px 3px #000)",
@@ -140,8 +144,11 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
       <div
         style={{
           position: "absolute",
-          right: 40,
-          bottom: 22,
+          right: P ? undefined : 40,
+          left: P ? 0 : undefined,
+          width: P ? lay.width : undefined,
+          textAlign: P ? "center" : undefined,
+          bottom: P ? 300 : 22,
           fontFamily: LABEL_FONT,
           fontStyle: "italic",
           fontWeight: 800,

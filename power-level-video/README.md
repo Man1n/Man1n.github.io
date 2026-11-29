@@ -25,6 +25,21 @@ python3 scripts/beats.py public/music/like-flames.mp3 \
 npx remotion render TempestSubordinates out/tempest-subordinates-ranking.mp4
 ```
 
+### Third video: Top-10 vertical short (9:16)
+
+`TempestTop10Short` (1080×1920, ~60 s) counts down the top 10 of the ranking
+over the song's final chorus, for TikTok / YouTube Shorts. Same engine with the
+portrait layout (`src/layout.ts`) and a faster pace; the bottom ~280px stays
+clear for the app's captions and buttons.
+
+```bash
+python3 scripts/beats.py public/music/like-flames.mp3 \
+  --stages src/data/subordinates.ts --last 10 --out src/data/schedule-top10.json \
+  --start 185.7 --end 245.2 --impact-frames 48 --final-hold 3.0 \
+  --drop-stage geld --anchor geld=189.3 --anchor zegion=234.8
+npx remotion render TempestTop10Short out/tempest-top10-short.mp4
+```
+
 ## Edit the content
 
 | What | Where |

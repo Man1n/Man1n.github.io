@@ -25,6 +25,15 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{ dataset: "subordinates" as const }}
       />
+      <Composition
+        id="TempestTop10Short"
+        component={PowerLevel}
+        durationInFrames={DATASETS.top10.schedule.total}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ dataset: "top10" as const }}
+      />
     </>
   );
 };

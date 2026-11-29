@@ -1,0 +1,23 @@
+{
+  "intro": 58,
+  "stepStarts": [
+    58,
+    221,
+    397,
+    581,
+    746,
+    921,
+    1090,
+    1261,
+    1425
+  ],
+  "outroStart": 1563,
+  "total": 1785,
+  "musicOffset": 185.7,
+  "_meta": {
+    "audio": "public/music/like-flames.mp3",
+    "tempo_bpm": 86.2,
+    "drop_seconds": 189.3,
+    "drop_stage": "geld"
+  }
+}

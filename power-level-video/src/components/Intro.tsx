@@ -1,11 +1,15 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile } from "remotion";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
-import { useDataset } from "../data/datasets";
+import { useDataset, useLayout } from "../data/datasets";
 import { FPS } from "../data/timing";
 
 export const Intro: React.FC<{ frame: number; length: number }> = ({ frame, length }) => {
   const { title: TITLE, subtitle: SUBTITLE, tagline: TAGLINE, intro } = useDataset();
+  const lay = useLayout();
+  const P = lay.portrait;
+  const fit = (max: number, len: number, em: number) => Math.min(max, (lay.width - 60) / (len * em));
+  const titleTop = P ? 330 : 300;
   const slam = spring({ frame: frame - 4, fps: FPS, config: { damping: 11, stiffness: 140 } });
   const sub = spring({ frame: frame - 16, fps: FPS, config: { damping: 14 } });
   const tag = interpolate(frame, [30, 44], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -20,8 +24,8 @@ export const Intro: React.FC<{ frame: number; length: number }> = ({ frame, leng
         src={staticFile(`characters/${intro.left}`)}
         style={{
           position: "absolute",
-          left: 120 + slimeIn,
-          top: 920 - intro.leftHeight + Math.abs(Math.sin(frame / 7)) * -40,
+          left: (P ? 10 : 120) + slimeIn,
+          top: (P ? lay.height - 170 : 920) - intro.leftHeight + Math.abs(Math.sin(frame / 7)) * -40,
           height: intro.leftHeight,
           filter: "drop-shadow(0 0 24px #5fe6ff)",
         }}
@@ -30,8 +34,8 @@ export const Intro: React.FC<{ frame: number; length: number }> = ({ frame, leng
         src={staticFile(`characters/${intro.right}`)}
         style={{
           position: "absolute",
-          right: 40 - lordIn,
-          bottom: -60,
+          right: (P ? -60 : 40) - lordIn,
+          bottom: P ? 0 : -60,
           height: intro.rightHeight,
           filter: "drop-shadow(0 0 30px #c46bff) brightness(0.9)",
         }}
@@ -39,11 +43,11 @@ export const Intro: React.FC<{ frame: number; length: number }> = ({ frame, leng
       <div
         style={{
           position: "absolute",
-          top: 300,
+          top: titleTop,
           width: "100%",
           textAlign: "center",
           fontFamily: NUMBER_FONT,
-          fontSize: TITLE.length > 16 ? 136 : 170,
+          fontSize: fit(TITLE.length > 16 ? 136 : 170, TITLE.length, 0.47),
           lineHeight: 1,
           color: "white",
           WebkitTextStroke: "5px #000",
@@ -58,13 +62,13 @@ export const Intro: React.FC<{ frame: number; length: number }> = ({ frame, leng
       <div
         style={{
           position: "absolute",
-          top: 490,
+          top: titleTop + (P ? 150 : 190),
           width: "100%",
           textAlign: "center",
           fontFamily: LABEL_FONT,
           fontStyle: "italic",
           fontWeight: 900,
-          fontSize: 120,
+          fontSize: fit(120, SUBTITLE.length, 0.68),
           letterSpacing: 6,
           background: "linear-gradient(180deg, #fff6b0 0%, #ffc400 55%, #ff7a00 100%)",
           WebkitBackgroundClip: "text",
@@ -80,13 +84,13 @@ export const Intro: React.FC<{ frame: number; length: number }> = ({ frame, leng
       <div
         style={{
           position: "absolute",
-          top: 650,
+          top: titleTop + (P ? 260 : 350),
           width: "100%",
           textAlign: "center",
           fontFamily: LABEL_FONT,
           fontStyle: "italic",
           fontWeight: 800,
-          fontSize: 44,
+          fontSize: fit(44, TAGLINE.length, 0.55),
           color: "white",
           WebkitTextStroke: "2px #000",
           paintOrder: "stroke fill",

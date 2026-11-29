@@ -2,7 +2,7 @@ import React from "react";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
 import type { Stage } from "../data/stages";
 import { TIERS } from "../data/tiers";
-import { useDataset } from "../data/datasets";
+import { useDataset, useLayout } from "../data/datasets";
 import { InfinitySymbol } from "./Symbols";
 
 export const NamePlate: React.FC<{
@@ -14,7 +14,9 @@ export const NamePlate: React.FC<{
 }> = ({ stage, index, side, opacity, slide }) => {
   const t = TIERS[stage.tier];
   const { stages, labelStyle } = useDataset();
+  const lay = useLayout();
   const left = side === "left";
+  const k = lay.plateFont / 64; // font scale vs. the 16:9 layout
   const label =
     labelStyle === "rank"
       ? `RANK #${stages.length - index}`
@@ -25,10 +27,12 @@ export const NamePlate: React.FC<{
     <div
       style={{
         position: "absolute",
-        top: 34,
-        [left ? "left" : "right"]: 54,
-        width: 560,
-        textAlign: left ? "left" : "right",
+        top: lay.plateTop,
+        // 16:9: hug the screen edges; 9:16: centred over each column
+        left: lay.portrait ? (left ? lay.leftX : lay.rightX) - lay.plateWidth / 2 : left ? 54 : undefined,
+        right: lay.portrait ? undefined : left ? undefined : 54,
+        width: lay.plateWidth,
+        textAlign: lay.portrait ? "center" : left ? "left" : "right",
         opacity,
         transform: `translateX(${left ? -slide : slide}px)`,
       }}
@@ -42,7 +46,7 @@ export const NamePlate: React.FC<{
           fontFamily: LABEL_FONT,
           fontWeight: 900,
           fontStyle: "italic",
-          fontSize: 26,
+          fontSize: 26 * k,
           letterSpacing: 2,
           clipPath: "polygon(6% 0, 100% 0, 94% 100%, 0 100%)",
         }}
@@ -52,7 +56,7 @@ export const NamePlate: React.FC<{
       <div
         style={{
           fontFamily: NUMBER_FONT,
-          fontSize: stage.name.length > 22 ? 46 : stage.name.length > 18 ? 54 : 64,
+          fontSize: (stage.name.length > 22 ? 46 : stage.name.length > 18 ? 54 : 64) * k,
           lineHeight: 1.05,
           color: "white",
           WebkitTextStroke: "3px #000",
@@ -69,7 +73,7 @@ export const NamePlate: React.FC<{
           fontFamily: LABEL_FONT,
           fontWeight: 800,
           fontStyle: "italic",
-          fontSize: stage.detail.length > 36 ? 23 : 28,
+          fontSize: (stage.detail.length > 36 ? 23 : 28) * (lay.portrait ? 0.82 : 1),
           color: "#f2f2f2",
           WebkitTextStroke: "1.5px #000",
           paintOrder: "stroke fill",
@@ -82,13 +86,15 @@ export const NamePlate: React.FC<{
   );
 };
 
-export const ArcBanner: React.FC<{ arc: string; opacity: number }> = ({ arc, opacity }) => (
+export const ArcBanner: React.FC<{ arc: string; opacity: number }> = ({ arc, opacity }) => {
+  const lay = useLayout();
+  return (
   <div
     style={{
       position: "absolute",
-      top: 40,
-      left: 660,
-      width: 600,
+      top: lay.arcTop,
+      left: lay.portrait ? 0 : 660,
+      width: lay.portrait ? lay.width : 600,
       display: "flex",
       justifyContent: "center",
       opacity,
@@ -113,7 +119,8 @@ export const ArcBanner: React.FC<{ arc: string; opacity: number }> = ({ arc, opa
       {arc}
     </div>
   </div>
-);
+  );
+};
 
 export const ChangeCallout: React.FC<{
   from: number;
@@ -123,6 +130,7 @@ export const ChangeCallout: React.FC<{
   progress: number; // 0..1 pop
   infinite?: boolean;
 }> = ({ from, to, x, y, progress, infinite }) => {
+  const lay = useLayout();
   if (progress <= 0) return null;
   const up = to >= from;
   const ratio = to / from;
@@ -142,7 +150,7 @@ export const ChangeCallout: React.FC<{
         top: y - 70 - progress * 18,
         textAlign: "center",
         fontFamily: NUMBER_FONT,
-        fontSize: 54,
+        fontSize: lay.calloutFont,
         color: up ? "#7dff8a" : "#ff5a5a",
         WebkitTextStroke: "3px #000",
         paintOrder: "stroke fill",
@@ -157,6 +165,30 @@ export const ChangeCallout: React.FC<{
           <InfinitySymbol size={50} color="#7dff8a" outline="#000" />
         </span>
       ) : null}
+    </div>
+  );
+};
+
+// Fixed title line for vertical shorts (viewers often join mid-video).
+export const Header: React.FC<{ text: string; opacity: number }> = ({ text, opacity }) => {
+  const lay = useLayout();
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 46,
+        width: lay.width,
+        textAlign: "center",
+        fontFamily: NUMBER_FONT,
+        fontSize: Math.min(70, (lay.width - 80) / (text.length * 0.47)),
+        color: "white",
+        WebkitTextStroke: "3px #000",
+        paintOrder: "stroke fill",
+        textShadow: "0 0 24px #ffb347, 0 4px 0 #000",
+        opacity,
+      }}
+    >
+      {text}
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import React from "react";
 import { LABEL_FONT } from "../fonts";
 import { TIERS, type TierId } from "../data/tiers";
-import { BAR_W, BASELINE } from "./PowerBar";
+import { useLayout } from "../data/datasets";
 
 // Slanted plate under each bar, like the "LEGEND LEVEL" plates in the reference.
 export const TierBadge: React.FC<{
@@ -11,6 +11,7 @@ export const TierBadge: React.FC<{
   opacity?: number;
 }> = ({ x, tier, pop, opacity = 1 }) => {
   const t = TIERS[tier];
+  const { barW: BAR_W, baseline: BASELINE, badgeScale: k } = useLayout();
   const w = BAR_W + 26;
   const long = t.label.length + t.accent.length > 13;
   return (
@@ -20,7 +21,7 @@ export const TierBadge: React.FC<{
         left: x - 13,
         top: BASELINE + 14,
         width: w,
-        height: 170,
+        height: 170 * k,
         opacity: opacity * Math.min(1, pop * 1.4),
         transform: `scale(${0.6 + 0.4 * pop})`,
         transformOrigin: "50% 0%",
@@ -66,8 +67,8 @@ export const TierBadge: React.FC<{
           textShadow: `0 0 16px ${t.glow}, 0 3px 0 #000`,
         }}
       >
-        <span style={{ color: "white", fontSize: long ? 40 : 50 }}>{t.label}</span>
-        <span style={{ color: t.glow, fontSize: long ? 48 : 58 }}>{t.accent}</span>
+        <span style={{ color: "white", fontSize: (long ? 40 : 50) * k }}>{t.label}</span>
+        <span style={{ color: t.glow, fontSize: (long ? 48 : 58) * k }}>{t.accent}</span>
       </div>
     </div>
   );

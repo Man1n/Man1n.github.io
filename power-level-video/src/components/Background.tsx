@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, random } from "remotion";
+import { useLayout } from "../data/datasets";
 
 export type SceneId =
   | "cave"
@@ -634,12 +635,27 @@ export const Background: React.FC<{
   mix: number; // 0 → prevScene, 1 → scene
   frame: number;
 }> = ({ scene, prevScene, mix, frame }) => {
+  const lay = useLayout();
+  // Scenes are drawn at 1920×1080; for 9:16 they are scaled to cover and centred.
+  const k = lay.bgScale;
   return (
-    <AbsoluteFill>
-      {prevScene && prevScene !== scene && mix < 1 ? (
-        <SceneLayer scene={prevScene} frame={frame} opacity={1} />
-      ) : null}
-      <SceneLayer scene={scene} frame={frame} opacity={prevScene && prevScene !== scene ? mix : 1} />
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <div
+        style={{
+          position: "absolute",
+          width: W,
+          height: H,
+          left: (lay.width - W * k) / 2,
+          top: (lay.height - H * k) / 2,
+          transform: `scale(${k})`,
+          transformOrigin: "0 0",
+        }}
+      >
+        {prevScene && prevScene !== scene && mix < 1 ? (
+          <SceneLayer scene={prevScene} frame={frame} opacity={1} />
+        ) : null}
+        <SceneLayer scene={scene} frame={frame} opacity={prevScene && prevScene !== scene ? mix : 1} />
+      </div>
       <AbsoluteFill
         style={{
           background: "radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.6) 100%)",

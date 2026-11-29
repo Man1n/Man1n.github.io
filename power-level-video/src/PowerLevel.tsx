@@ -9,18 +9,15 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { Background } from "./components/Background";
-import { Character, LEFT_X, RIGHT_X } from "./components/Character";
-import { ArcBanner, ChangeCallout, NamePlate } from "./components/Hud";
+import { Character } from "./components/Character";
+import { ArcBanner, ChangeCallout, Header, NamePlate } from "./components/Hud";
 import { Intro } from "./components/Intro";
 import { Outro } from "./components/Outro";
-import { BAR_W, BASELINE, MAX_BAR_H, PowerBar } from "./components/PowerBar";
+import { PowerBar } from "./components/PowerBar";
 import { TierBadge } from "./components/TierBadge";
-import { DATASETS, DatasetContext, useDataset, type DatasetId } from "./data/datasets";
+import { DATASETS, DatasetContext, impactOf, useDataset, useLayout, type DatasetId } from "./data/datasets";
 import { TIERS } from "./data/tiers";
-import { FPS, IMPACT, RISE_LEN, RISE_START, TRANS, stepLength, type Schedule } from "./data/timing";
-
-const LEFT_BAR_X = 960 - 15 - BAR_W;
-const RIGHT_BAR_X = 960 + 15;
+import { FPS, stepLength, type Schedule } from "./data/timing";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const currentStep = (schedule: Schedule, frame: number) => {
@@ -30,7 +27,14 @@ const currentStep = (schedule: Schedule, frame: number) => {
 };
 
 const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }) => {
-  const { stages, schedule } = useDataset();
+  const { stages, schedule, pace } = useDataset();
+  const lay = useLayout();
+  const { leftX: LEFT_X, rightX: RIGHT_X, leftBarX: LEFT_BAR_X, rightBarX: RIGHT_BAR_X } = lay;
+  const { barW: BAR_W, baseline: BASELINE, maxBarH: MAX_BAR_H } = lay;
+  const TRANS = pace.trans;
+  const RISE_START = pace.riseStart;
+  const RISE_LEN = pace.riseLen;
+  const IMPACT = impactOf(pace);
   const L = stages[i];
   const R = stages[i + 1];
   const O = i > 0 ? stages[i - 1] : null; // outgoing (previous left)
@@ -71,7 +75,7 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
 
   // positions
   const movingX = O ? RIGHT_X + (LEFT_X - RIGHT_X) * t : -500 + (LEFT_X + 500) * t;
-  const incomingX = 2450 + (RIGHT_X - 2450) * t;
+  const incomingX = lay.enterFromX + (RIGHT_X - lay.enterFromX) * t;
   const leftBarX = O ? RIGHT_BAR_X + (LEFT_BAR_X - RIGHT_BAR_X) * t : LEFT_BAR_X;
 
   return (
@@ -98,7 +102,7 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
       {/* outgoing character + bar */}
       {O ? (
         <>
-          <Character stage={O} x={LEFT_X - 700 * t} frame={frame} opacity={1 - t} dim={0.3} />
+          <Character stage={O} x={LEFT_X - lay.exitDX * t} frame={frame} opacity={1 - t} dim={0.3} />
           <PowerBar
             x={LEFT_BAR_X}
             height={hOf(O.value) * (1 - t)}
@@ -141,7 +145,7 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
         to={R.value}
         infinite={R.infinite}
         x={RIGHT_BAR_X + BAR_W / 2}
-        y={BASELINE - hOf(cur) - (hOf(cur) < 170 ? 110 : 0)}
+        y={BASELINE - hOf(cur) - (hOf(cur) < lay.numberMaxFont * 2 ? lay.numberMaxFont * 1.3 : 0)}
         progress={interpolate(sinceImpact, [0, 12], [0, 1], clamp) * exit}
       />
 
@@ -171,7 +175,7 @@ export const PowerLevel: React.FC<{ dataset: DatasetId }> = ({ dataset }) => {
 
 const PowerLevelInner: React.FC = () => {
   const frame = useCurrentFrame();
-  const { stages, schedule, music, musicOffset } = useDataset();
+  const { stages, schedule, music, musicOffset, header } = useDataset();
   const inIntro = frame < schedule.intro;
   const inOutro = frame >= schedule.outroStart;
   const i = currentStep(schedule, Math.max(frame, schedule.intro));
@@ -197,6 +201,9 @@ const PowerLevelInner: React.FC = () => {
         >
           <Step i={i} f={inOutro ? stepLength(schedule, i) - 1 : f} frame={frame} />
         </AbsoluteFill>
+      ) : null}
+      {header && !inIntro ? (
+        <Header text={header} opacity={inOutro ? interpolate(frame - schedule.outroStart, [0, 14], [1, 0], clamp) : 1} />
       ) : null}
       {inIntro ? <Intro frame={frame} length={schedule.intro} /> : null}
       {inOutro ? <Outro frame={frame - schedule.outroStart} /> : null}

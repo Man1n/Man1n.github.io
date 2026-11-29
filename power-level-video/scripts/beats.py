@@ -22,7 +22,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 30
-IMPACT_FRAMES = 18 + 54  # keep in sync with src/data/timing.ts (RISE_START + RISE_LEN)
+IMPACT_FRAMES = 18 + 54  # NORMAL_PACE in src/data/datasets.ts (riseStart + riseLen); FAST_PACE = 48
 OUTRO_S = 7.0
 MIN_STEP_S = 3.2
 
@@ -56,15 +56,22 @@ def main():
     ap.add_argument("--drop-stage", default="awakening", help="stage id that should hit on the drop")
     ap.add_argument("--stages", default="src/data/stages.ts", help="stage list file (default: Rimuru)")
     ap.add_argument("--out", default="src/data/schedule.json", help="schedule JSON to write")
+    ap.add_argument("--last", type=int, help="use only the last N stages of the list (e.g. a top-10 short)")
+    ap.add_argument("--start", type=float, default=0.0, help="cut the song: video starts at this song time (s)")
+    ap.add_argument("--end", type=float, help="cut the song: video ends at this song time (s)")
+    ap.add_argument("--impact-frames", type=int, default=IMPACT_FRAMES, help="frames from step start to impact (pace)")
+    ap.add_argument("--final-hold", type=float, default=4.0, help="seconds the last stage holds before the outro")
     ap.add_argument("--anchor", action="append", metavar="STAGE=SECONDS",
                     help="pin a stage's impact to a moment in the song (repeatable); overrides --drop")
     args = ap.parse_args()
 
     ids = stage_ids(args.stages)
+    if args.last:
+        ids = ids[-args.last:]
     steps = len(ids) - 1
     y, sr = librosa.load(args.audio, sr=22050, mono=True)
-    song_len = len(y) / sr
-    total_s = min(args.duration or song_len, song_len)
+    full_len = len(y) / sr
+    song_len = full_len
 
     tempo, beat_frames = librosa.beat.beat_track(y=y, sr=sr)
     beats = librosa.frames_to_time(beat_frames, sr=sr)
@@ -85,19 +92,31 @@ def main():
     beats = np.sort(np.concatenate([beats, grid[dist > period / 2]]))
     tempo = 60.0 / period
 
+    # Optional window of the song: from here on, all times are video times.
+    start = args.start
+    end = min(args.end or full_len, full_len)
+    beats = beats[(beats >= start) & (beats <= end)] - start
+    song_len = end - start
+    total_s = min(args.duration or song_len, song_len)
+
     def snap(t):
         return float(beats[np.argmin(np.abs(beats - t))])
 
     intro = snap(args.intro)
-    impact_offset = IMPACT_FRAMES / FPS
+    impact_offset = args.impact_frames / FPS
     outro_start_target = total_s - OUTRO_S
 
     # impacts live in [first_impact, last_impact]
     first_imp = intro + impact_offset
-    last_imp = outro_start_target - 4.0  # final stage holds ~4s after its impact
+    last_imp = outro_start_target - args.final_hold  # final stage holds before the outro
 
     drop_step = ids.index(args.drop_stage) - 1 if args.drop_stage in ids else None
-    drop = args.drop if args.drop is not None else detect_drop(y, sr, total_s * 0.25, total_s * 0.85)
+    if args.drop is not None:
+        drop = args.drop - start
+    elif start == 0:
+        drop = detect_drop(y, sr, total_s * 0.25, total_s * 0.85)
+    else:
+        drop = None
 
     targets = []
     anchors = {}
@@ -105,7 +124,7 @@ def main():
         sid, sec = a.split("=")
         if sid not in ids:
             raise SystemExit(f"unknown stage id in --anchor: {sid}")
-        anchors[ids.index(sid) - 1] = float(sec)
+        anchors[ids.index(sid) - 1] = float(sec) - start
 
     if anchors:
         # piecewise-even spacing between pinned stages; a pinned final stage
@@ -113,7 +132,7 @@ def main():
         if steps - 1 in anchors:
             last_imp = anchors[steps - 1]
         points = sorted({0: first_imp, **anchors, steps - 1: last_imp}.items())
-        targets = [first_imp]
+        targets = [points[0][1]]
         for (k0, t0), (k1, t1) in zip(points, points[1:]):
             targets += list(np.linspace(t0, t1, k1 - k0 + 1))[1:]
         drop = anchors.get(drop_step) if drop_step is not None else None
@@ -140,17 +159,18 @@ def main():
         impacts.append(s)
 
     step_starts = [round((imp - impact_offset) * FPS) for imp in impacts]
-    outro_start = round((impacts[-1] + 4.0) * FPS)
+    outro_start = round((impacts[-1] + args.final_hold) * FPS)
     total = max(round(total_s * FPS), outro_start + round(4 * FPS))
     schedule = {
         "intro": step_starts[0],
         "stepStarts": step_starts,
         "outroStart": outro_start,
         "total": total,
+        **({"musicOffset": round(start, 3)} if start else {}),
         "_meta": {
             "audio": str(args.audio),
             "tempo_bpm": round(tempo, 1),
-            "drop_seconds": round(drop, 2) if drop is not None else None,
+            "drop_seconds": round(drop + start, 2) if drop is not None else None,
             "drop_stage": args.drop_stage,
         },
     }
@@ -158,7 +178,7 @@ def main():
     out.write_text(json.dumps(schedule, indent=2) + "\n")
     lens = np.diff(step_starts + [outro_start]) / FPS
     print(f"tempo ≈ {tempo:.1f} BPM, {len(beats)} beats, song {song_len:.1f}s, video {total / FPS:.1f}s")
-    print(f"drop at {drop:.2f}s → stage '{args.drop_stage}'" if drop is not None else "no drop used")
+    print(f"drop at {drop + start:.2f}s (song time) → stage '{args.drop_stage}'" if drop is not None else "no drop used")
     print(f"step length: min {lens.min():.1f}s, max {lens.max():.1f}s → wrote {out.relative_to(ROOT)}")
 
 
