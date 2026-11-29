@@ -10,6 +10,7 @@ src/data/schedule.json so that:
 Usage:
   python3 scripts/beats.py public/music/track.mp3
   python3 scripts/beats.py public/music/track.mp3 --drop 62.5 --duration 180
+  python3 scripts/beats.py public/music/track.mp3 --anchor awakening=123 --anchor ultimate=189.3
 """
 import argparse
 import json
@@ -53,6 +54,8 @@ def main():
     ap.add_argument("--drop", type=float, help="force the drop time in seconds")
     ap.add_argument("--intro", type=float, default=4.0, help="title card length (seconds, snapped to a beat)")
     ap.add_argument("--drop-stage", default="awakening", help="stage id that should hit on the drop")
+    ap.add_argument("--anchor", action="append", metavar="STAGE=SECONDS",
+                    help="pin a stage's impact to a moment in the song (repeatable); overrides --drop")
     args = ap.parse_args()
 
     ids = stage_ids()
@@ -95,7 +98,24 @@ def main():
     drop = args.drop if args.drop is not None else detect_drop(y, sr, total_s * 0.25, total_s * 0.85)
 
     targets = []
-    if drop is not None and drop_step is not None and first_imp < drop < last_imp:
+    anchors = {}
+    for a in args.anchor or []:
+        sid, sec = a.split("=")
+        if sid not in ids:
+            raise SystemExit(f"unknown stage id in --anchor: {sid}")
+        anchors[ids.index(sid) - 1] = float(sec)
+
+    if anchors:
+        # piecewise-even spacing between pinned stages; a pinned final stage
+        # pulls the outro earlier (it holds ~4s after its impact)
+        if steps - 1 in anchors:
+            last_imp = anchors[steps - 1]
+        points = sorted({0: first_imp, **anchors, steps - 1: last_imp}.items())
+        targets = [first_imp]
+        for (k0, t0), (k1, t1) in zip(points, points[1:]):
+            targets += list(np.linspace(t0, t1, k1 - k0 + 1))[1:]
+        drop = anchors.get(drop_step) if drop_step is not None else None
+    elif drop is not None and drop_step is not None and first_imp < drop < last_imp:
         drop = snap(drop)
         pre = (drop - first_imp) / max(drop_step, 1)
         n_after = steps - drop_step - 1

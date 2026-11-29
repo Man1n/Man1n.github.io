@@ -46,10 +46,14 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
   const len = stepLength(i);
 
   const t = interpolate(f, [0, TRANS], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const cur = interpolate(f, [RISE_START, RISE_START + RISE_LEN], [0, R.value], {
-    ...clamp,
-    easing: Easing.out(Easing.cubic),
-  });
+  const riseP = interpolate(f, [RISE_START, RISE_START + RISE_LEN], [0, 1], clamp);
+  // The infinite finale climbs through orders of magnitude (log scale),
+  // every other stage counts up with an ease-out.
+  const cur = R.infinite
+    ? riseP <= 0
+      ? 0
+      : L.value * Math.pow(R.value / L.value, Math.pow(riseP, 1.6))
+    : R.value * Easing.out(Easing.cubic)(riseP);
 
   // Height normalisation: the taller of the two bars is always full height,
   // so the left bar visibly shrinks when the new stage overtakes it.
@@ -61,8 +65,12 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
   // impact
   const sinceImpact = f - IMPACT;
   const dip = R.value < L.value;
-  const flash = sinceImpact >= 0 ? interpolate(sinceImpact, [0, 10], [dip ? 0.35 : 0.5, 0], clamp) : 0;
-  const shakeAmp = interpolate(sinceImpact, [0, 16], [dip ? 22 : 14, 0], clamp);
+  const big = R.infinite || R.value / L.value >= 10;
+  const flash =
+    sinceImpact >= 0
+      ? interpolate(sinceImpact, [0, R.infinite ? 24 : 10], [dip ? 0.35 : R.infinite ? 0.95 : big ? 0.7 : 0.5, 0], clamp)
+      : 0;
+  const shakeAmp = interpolate(sinceImpact, [0, R.infinite ? 40 : 16], [dip ? 22 : big ? 26 : 14, 0], clamp);
   const shakeX = sinceImpact >= 0 ? Math.sin(sinceImpact * 2.7) * shakeAmp : 0;
   const shakeY = sinceImpact >= 0 ? Math.cos(sinceImpact * 3.1) * shakeAmp * 0.6 : 0;
   const pop = spring({ frame: sinceImpact + 3, fps: FPS, config: { damping: 10, stiffness: 160 } });
@@ -109,7 +117,14 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
 
       <PowerBar x={leftBarX} height={hOf(L.value)} value={L.value} tier={L.tier} opacity={O ? 1 : t} />
       {f >= RISE_START ? (
-        <PowerBar x={RIGHT_BAR_X} height={hOf(cur)} value={cur} tier={R.tier} glow={glow} />
+        <PowerBar
+          x={RIGHT_BAR_X}
+          height={hOf(cur)}
+          value={cur}
+          tier={R.tier}
+          glow={glow}
+          display={R.infinite && sinceImpact >= 0 ? "∞" : undefined}
+        />
       ) : null}
 
       <TierBadge x={leftBarX} tier={L.tier} pop={1} opacity={O ? 1 : t} />
@@ -118,6 +133,7 @@ const Step: React.FC<{ i: number; f: number; frame: number }> = ({ i, f, frame }
       <ChangeCallout
         from={L.value}
         to={R.value}
+        infinite={R.infinite}
         x={RIGHT_BAR_X + BAR_W / 2}
         y={BASELINE - hOf(cur) - (hOf(cur) < 170 ? 110 : 0)}
         progress={interpolate(sinceImpact, [0, 12], [0, 1], clamp) * exit}

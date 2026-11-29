@@ -14,7 +14,14 @@ export type SceneId =
   | "walpurgis"
   | "festival"
   | "council"
-  | "chronoa";
+  | "chronoa"
+  | "empire"
+  | "dragon"
+  | "void"
+  | "heaven"
+  | "spacetime"
+  | "cosmos"
+  | "genesis";
 
 type ParticleKind = "sparkle" | "ember" | "ash" | "rain" | "firefly" | "star";
 
@@ -350,6 +357,192 @@ const Clockwork: React.FC<{ frame: number }> = ({ frame }) => (
   </svg>
 );
 
+const Empire: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={W} height={H} style={{ position: "absolute" }}>
+    {[0, 1].map((k) => {
+      const a = -20 + Math.sin(frame / 40 + k * 2) * 18 + (k ? 25 : -25);
+      const x = k ? 1500 : 420;
+      return (
+        <polygon
+          key={k}
+          points={`${x - 18},${H - 120} ${x + 18},${H - 120} ${x + 18 + 900 * Math.sin((a * Math.PI) / 180) + 120},${-200} ${x + 900 * Math.sin((a * Math.PI) / 180) - 120},${-200}`}
+          fill="#fff3c4"
+          opacity={0.08}
+        />
+      );
+    })}
+    {Array.from({ length: 5 }).map((_, i) => {
+      const x = ((i * 520 + frame * (0.8 + i * 0.15)) % (W + 700)) - 350;
+      const y = 120 + i * 70;
+      const s = 0.6 + (i % 3) * 0.25;
+      return (
+        <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
+          <ellipse cx={0} cy={0} rx={210} ry={48} fill="#141a24" />
+          <rect x={-60} y={30} width={120} height={34} fill="#0f141c" />
+          <polygon points="-210,0 -270,-50 -250,0 -270,50" fill="#141a24" />
+          <circle cx={150} cy={0} r={6} fill="#ffb347" opacity={0.6 + 0.4 * Math.sin(frame / 5 + i)} />
+        </g>
+      );
+    })}
+    <path d={`M0 ${H - 150} L ${W} ${H - 190} V ${H} H 0 Z`} fill="#11151d" />
+    {Array.from({ length: 60 }).map((_, i) => (
+      <rect key={i} x={i * 33 + random(`tk${i}`) * 10} y={H - 175 - random(`tkh${i}`) * 26} width={22} height={30} fill="#0b0e14" />
+    ))}
+  </svg>
+);
+
+const DragonWings: React.FC<{ frame: number }> = ({ frame }) => {
+  const flap = Math.sin(frame / 16) * 6;
+  const wing = (dir: 1 | -1) => (
+    <g transform={`translate(${W / 2} 470) scale(${dir} 1) rotate(${-flap})`}>
+      <path
+        d="M0 0 C 200 -260, 520 -360, 860 -300 C 700 -230, 640 -140, 700 -40 C 560 -110, 470 -40, 520 60 C 380 0, 300 60, 330 160 C 200 90, 90 80, 0 60 Z"
+        fill="url(#wingGrad)"
+        opacity={0.55}
+      />
+    </g>
+  );
+  return (
+    <svg width={W} height={H} style={{ position: "absolute" }}>
+      <defs>
+        <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff4c2" />
+          <stop offset="1" stopColor="#3fa9ff" stopOpacity={0.15} />
+        </linearGradient>
+        <radialGradient id="dragonCore">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.9} />
+          <stop offset="1" stopColor="#ffd86b" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {wing(1)}
+      {wing(-1)}
+      <circle cx={W / 2} cy={420} r={260 + Math.sin(frame / 10) * 20} fill="url(#dragonCore)" />
+    </svg>
+  );
+};
+
+const BlackHole: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={W} height={H} style={{ position: "absolute" }}>
+    <defs>
+      <radialGradient id="disk" cx="50%" cy="50%" r="50%">
+        <stop offset="0.55" stopColor="#000" stopOpacity={0} />
+        <stop offset="0.62" stopColor="#ffb36b" />
+        <stop offset="0.75" stopColor="#c43cff" stopOpacity={0.8} />
+        <stop offset="1" stopColor="#30005a" stopOpacity={0} />
+      </radialGradient>
+    </defs>
+    {Array.from({ length: 70 }).map((_, i) => {
+      const a = random(`bh${i}`) * Math.PI * 2 + frame * 0.01 * (1 + random(`bhs${i}`));
+      const r = 300 + ((random(`bhr${i}`) * 900 - frame * 4 * (0.5 + random(`bhv${i}`))) % 900 + 900) % 900;
+      const x = W / 2 + Math.cos(a) * r;
+      const y = 430 + Math.sin(a) * r * 0.55;
+      return <line key={i} x1={x} y1={y} x2={x - Math.cos(a) * 26} y2={y - Math.sin(a) * 14} stroke="#e7c6ff" strokeWidth={2} opacity={0.5} />;
+    })}
+    <g transform={`rotate(${-12} ${W / 2} 430)`}>
+      <ellipse cx={W / 2} cy={430} rx={620} ry={150} fill="url(#disk)" transform={`rotate(${frame * 0.3} ${W / 2} 430)`} opacity={0.9} />
+    </g>
+    <circle cx={W / 2} cy={430} r={180} fill="#000" />
+    <circle cx={W / 2} cy={430} r={186} fill="none" stroke="#ffd9a0" strokeWidth={4} opacity={0.8} />
+  </svg>
+);
+
+const Heaven: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={W} height={H} style={{ position: "absolute" }}>
+    <ellipse cx={W / 2} cy={300} rx={430} ry={90} fill="none" stroke="#fff6cf" strokeWidth={22} opacity={0.6} />
+    <ellipse cx={W / 2} cy={300} rx={430} ry={90} fill="none" stroke="#ffd36b" strokeWidth={6} opacity={0.9} />
+    {Array.from({ length: 40 }).map((_, i) => {
+      const x = random(`fe${i}`) * W + Math.sin(frame / 25 + i) * 50;
+      const y = ((random(`fey${i}`) * H + frame * (1 + random(`fes${i}`))) % (H + 60)) - 30;
+      const rot = (frame * 2 + i * 40) % 360;
+      return <ellipse key={i} cx={x} cy={y} rx={16} ry={5} fill="#ffffff" opacity={0.75} transform={`rotate(${rot} ${x} ${y})`} />;
+    })}
+    {[0, 1, 2, 3].map((i) => {
+      const x = i < 2 ? 80 + i * 200 : W - 180 - (i - 2) * 200;
+      return <rect key={i} x={x} y={160} width={100} height={H} fill="#ffffff" opacity={0.35} />;
+    })}
+    <rect x={0} y={H - 140} width={W} height={140} fill="#ffffff" opacity={0.45} />
+  </svg>
+);
+
+const SpaceTime: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={W} height={H} style={{ position: "absolute" }}>
+    {Array.from({ length: 12 }).map((_, i) => {
+      const p = ((i / 12 + frame / 180) % 1);
+      const s = Math.pow(p, 2.2);
+      const w = 80 + s * 2400;
+      const h = 45 + s * 1350;
+      return (
+        <rect
+          key={i}
+          x={W / 2 - w / 2}
+          y={470 - h / 2}
+          width={w}
+          height={h}
+          fill="none"
+          stroke={i % 2 ? "#ff5ad8" : "#5af0ff"}
+          strokeWidth={2 + s * 6}
+          opacity={0.15 + 0.6 * (1 - p)}
+          transform={`rotate(${p * 40} ${W / 2} 470)`}
+        />
+      );
+    })}
+    {Array.from({ length: 16 }).map((_, i) => {
+      const a = (i / 16) * Math.PI * 2;
+      return (
+        <line key={`r${i}`} x1={W / 2} y1={470} x2={W / 2 + Math.cos(a) * 1400} y2={470 + Math.sin(a) * 1400} stroke="#8ff6ff" strokeWidth={1.5} opacity={0.25} />
+      );
+    })}
+  </svg>
+);
+
+const Galaxy: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={W} height={H} style={{ position: "absolute" }}>
+    <ellipse cx={W / 2} cy={430} rx={900} ry={360} fill="#ff4fd8" opacity={0.08} />
+    <ellipse cx={W / 2 - 300} cy={300} rx={600} ry={220} fill="#5a7bff" opacity={0.08} />
+    <g transform={`rotate(${frame * 0.15} ${W / 2} 430)`}>
+      {Array.from({ length: 420 }).map((_, i) => {
+        const arm = i % 3;
+        const t = (i / 420) * 5.5;
+        const a = t + (arm * Math.PI * 2) / 3 + (random(`ga${i}`) - 0.5) * 0.5;
+        const r = 30 + t * 120 + random(`gr${i}`) * 40;
+        const x = W / 2 + Math.cos(a) * r;
+        const y = 430 + Math.sin(a) * r * 0.45;
+        const c = t < 1.5 ? "#fff3d6" : arm === 0 ? "#ff9af0" : arm === 1 ? "#9ab8ff" : "#ffd6a0";
+        return <circle key={i} cx={x} cy={y} r={1 + random(`gz${i}`) * 2.4} fill={c} opacity={0.85} />;
+      })}
+    </g>
+    <circle cx={W / 2} cy={430} r={70} fill="#fff6e0" opacity={0.6} />
+  </svg>
+);
+
+const Genesis: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={W} height={H} style={{ position: "absolute" }}>
+    <defs>
+      <radialGradient id="gen">
+        <stop offset="0" stopColor="#ffffff" />
+        <stop offset="0.4" stopColor="#ffe9ff" stopOpacity={0.8} />
+        <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+      </radialGradient>
+    </defs>
+    {Array.from({ length: 6 }).map((_, i) => {
+      const p = ((i / 6 + frame / 120) % 1);
+      return (
+        <circle
+          key={i}
+          cx={W / 2}
+          cy={430}
+          r={60 + p * 1100}
+          fill="none"
+          stroke={`hsl(${(i * 60 + frame * 2) % 360}, 100%, 80%)`}
+          strokeWidth={6 * (1 - p) + 1}
+          opacity={0.7 * (1 - p)}
+        />
+      );
+    })}
+    <circle cx={W / 2} cy={430} r={420} fill="url(#gen)" opacity={0.9} />
+  </svg>
+);
+
 /* ---------- scene table ---------- */
 
 export const SCENES: Record<SceneId, SceneDef> = {
@@ -366,6 +559,13 @@ export const SCENES: Record<SceneId, SceneDef> = {
   festival: { sky: ["#030616", "#0e1c58", "#283a8e"], rays: "#ffe9a8", particle: "star", particleColor: "#ffffff", Silhouette: Fireworks },
   council: { sky: ["#071026", "#1b376f", "#3a64b0"], rays: "#ffe9a8", particle: "sparkle", particleColor: "#ffe08a", Silhouette: Columns },
   chronoa: { sky: ["#000508", "#00232f", "#005468"], rays: "#7af4ff", particle: "sparkle", particleColor: "#aaffff", Silhouette: Clockwork },
+  empire: { sky: ["#070a10", "#252e3b", "#6b4a32"], rays: "#ffe0a8", particle: "ash", particleColor: "#bdb3aa", Silhouette: Empire },
+  dragon: { sky: ["#020818", "#0b3570", "#e0a640"], rays: "#fff2b0", particle: "sparkle", particleColor: "#ffe9a0", Silhouette: DragonWings },
+  void: { sky: ["#000000", "#07000f", "#1a0630"], rays: "#b46bff", particle: "star", particleColor: "#ffffff", Silhouette: BlackHole },
+  heaven: { sky: ["#bfe3ff", "#f4f0ff", "#ffe7b0"], rays: "#ffffff", particle: "sparkle", particleColor: "#fff6cf", Silhouette: Heaven },
+  spacetime: { sky: ["#05000f", "#1a0a3a", "#00283a"], rays: "#8ff6ff", particle: "sparkle", particleColor: "#ff9af0", Silhouette: SpaceTime },
+  cosmos: { sky: ["#02000a", "#140530", "#3a0a4a"], rays: "#ff9af0", particle: "star", particleColor: "#ffffff", Silhouette: Galaxy },
+  genesis: { sky: ["#2a1050", "#c27aff", "#fff0ff"], rays: "#ffffff", particle: "sparkle", particleColor: "#ffffff", Silhouette: Genesis },
 };
 
 /* ---------- particles ---------- */

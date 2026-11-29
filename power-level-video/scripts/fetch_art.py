@@ -46,6 +46,13 @@ ART = {
     "throne": "Rimuru_Tempest_-The_True_Demon_Lord-_Clean_Version.png",
     "council": "Rimuru_Tempest_Main.png",
     "sovereign": "Rimuru_Tempest_-Stately_Sovereign-.png",
+    "chancellor": "Rimuru_Tempest_-The_Chancellor_of_Prosperity-.png",
+    "harmonizer": "Rimuru_Tempest_-Harmonizer_of_Monsters_and_Humans-.png",
+    "sacred-sun": "Rimuru_Tempest_-Sacred_Sun_of_Tempest-_Clean_Version.png",
+    "ultimate-slime": "Rimuru_Ultimate_Slime_Colored_LN.png",
+    "true-dragon": "Rimuru_Tempest_True_Dragon_LN.png",
+    "ln-vol19": "LN_Rimuru_Vol_19.png",
+    "rimuru-shizu": "Rimuru_and_Shizue_Anime.png",
 }
 
 
@@ -71,7 +78,7 @@ def resolve_urls(files):
 
 # Images that ship on a solid white page: the white connected to the border
 # is flood-filled out so only the line art remains.
-WHITE_BACKGROUND = {"satoru"}
+WHITE_BACKGROUND = {"satoru", "true-dragon"}
 
 
 def knock_out_white(im: Image.Image) -> Image.Image:

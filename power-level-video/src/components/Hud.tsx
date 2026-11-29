@@ -2,6 +2,7 @@ import React from "react";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
 import type { Stage } from "../data/stages";
 import { TIERS } from "../data/tiers";
+import { InfinitySymbol } from "./Symbols";
 
 export const NamePlate: React.FC<{
   stage: Stage;
@@ -43,7 +44,7 @@ export const NamePlate: React.FC<{
       <div
         style={{
           fontFamily: NUMBER_FONT,
-          fontSize: stage.name.length > 20 ? 54 : 64,
+          fontSize: stage.name.length > 22 ? 46 : stage.name.length > 18 ? 54 : 64,
           lineHeight: 1.05,
           color: "white",
           WebkitTextStroke: "3px #000",
@@ -60,7 +61,7 @@ export const NamePlate: React.FC<{
           fontFamily: LABEL_FONT,
           fontWeight: 800,
           fontStyle: "italic",
-          fontSize: 28,
+          fontSize: stage.detail.length > 36 ? 23 : 28,
           color: "#f2f2f2",
           WebkitTextStroke: "1.5px #000",
           paintOrder: "stroke fill",
@@ -112,11 +113,14 @@ export const ChangeCallout: React.FC<{
   x: number; // centre x
   y: number; // bottom y
   progress: number; // 0..1 pop
-}> = ({ from, to, x, y, progress }) => {
+  infinite?: boolean;
+}> = ({ from, to, x, y, progress, infinite }) => {
   if (progress <= 0) return null;
   const up = to >= from;
   const ratio = to / from;
-  const text = up
+  const text = infinite
+    ? "▲"
+    : up
     ? ratio >= 2
       ? `▲ ×${ratio >= 100 ? Math.round(ratio).toLocaleString("en-US") : ratio.toFixed(1)}`
       : `▲ +${Math.round((ratio - 1) * 100)}%`
@@ -140,6 +144,11 @@ export const ChangeCallout: React.FC<{
       }}
     >
       {text}
+      {infinite ? (
+        <span style={{ marginLeft: 12 }}>
+          <InfinitySymbol size={50} color="#7dff8a" outline="#000" />
+        </span>
+      ) : null}
     </div>
   );
 };

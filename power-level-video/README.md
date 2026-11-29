@@ -1,11 +1,13 @@
-# Rimuru Tempest — Power Levels (Whole Manga)
+# Rimuru Tempest — Power Levels (Manga + Light Novel)
 
 A 1080p power-level comparison video built with [Remotion](https://remotion.dev),
 styled after "NARUTO vs BORUTO Power Levels" (NinjaScale): tall glossy bars with
 counting numbers, slanted tier badges, character cut-outs on both sides.
 
 Each step compares Rimuru's **previous stage (left)** with the **next stage
-(right)** across the manga (Ch. 1 → Ch. 146, light novel vols. 1–11).
+(right)**: 30 stages from Satoru Mikami through the manga (Ch. 1 → 146) and on
+through the light novel to its final volume 23, where Rimuru absorbs Luvelgé
+(Ivaragé fused with Veldanava and Lucia) and the last bar counts up to ∞.
 The bar for the new stage climbs, the number counts up, the screen flashes on
 impact, and the old stage's bar shrinks once it is overtaken.
 
@@ -29,13 +31,18 @@ python3 scripts/fetch_art.py            # downloads the character cut-outs (not 
 python3 scripts/beats.py public/music/track.mp3   # beat-sync: impacts on beats,
                                                   # True Demon Lord awakening on the drop
 
+# the committed schedule.json was made for "Like Flames" (MindaRyn) with:
+python3 scripts/beats.py public/music/like-flames.mp3 \
+  --anchor awakening=123.0 --anchor ultimate=189.3 --anchor creator=234.5
+
 npm run dev                              # preview in Remotion Studio
 npx remotion render RimuruPowerLevels out/rimuru-power-levels.mp4
 ```
 
 `scripts/beats.py` options: `--drop 62.5` to force the drop time,
 `--duration 180` to cut the video shorter than the song,
-`--drop-stage <id>` to land a different stage on the drop.
+`--drop-stage <id>` to land a different stage on the drop,
+`--anchor <stage-id>=<seconds>` (repeatable) to pin any stages to moments in the song.
 Delete the contents of `src/data/schedule.json` (leave `{}`) to go back to
 evenly spaced 8-second steps.
 

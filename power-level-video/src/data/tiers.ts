@@ -16,6 +16,10 @@ export type TierId =
   | "disaster"
   | "octagram"
   | "peak"
+  | "specialS"
+  | "trueDragon"
+  | "catastrophe"
+  | "creator"
   | "lowSpirit"
   | "weakened";
 
@@ -140,13 +144,49 @@ export const TIERS: Record<TierId, Tier> = {
     glow: "#ffd84a",
   },
   peak: {
-    label: "TRUE DEMON LORD",
-    accent: "PEAK",
+    label: "DISASTER",
+    accent: "MAX",
     barTop: "#b9fbff",
     barBottom: "#00a6d6",
     badgeFrom: "#00566f",
     badgeTo: "#002330",
     glow: "#7af4ff",
+  },
+  specialS: {
+    label: "SPECIAL",
+    accent: "S RANK",
+    barTop: "#ffd0f0",
+    barBottom: "#d6159b",
+    badgeFrom: "#7a0a58",
+    badgeTo: "#38042a",
+    glow: "#ff6ad5",
+  },
+  trueDragon: {
+    label: "TRUE DRAGON",
+    accent: "LEVEL",
+    barTop: "#fff6c9",
+    barBottom: "#3fa9ff",
+    badgeFrom: "#0d3f7a",
+    badgeTo: "#061c38",
+    glow: "#9fe3ff",
+  },
+  catastrophe: {
+    label: "CATASTROPHE",
+    accent: "LEVEL",
+    barTop: "#ffe1a8",
+    barBottom: "#ff3c00",
+    badgeFrom: "#7a1500",
+    badgeTo: "#2e0700",
+    glow: "#ff9b3d",
+  },
+  creator: {
+    label: "CHAOS",
+    accent: "CREATOR",
+    barTop: "#ffffff",
+    barBottom: "#ffb3ff",
+    badgeFrom: "#2a0a4a",
+    badgeTo: "#000000",
+    glow: "#ffffff",
   },
   lowSpirit: {
     label: "LOW",

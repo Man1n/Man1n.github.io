@@ -1,9 +1,10 @@
 import type { TierId } from "./tiers";
 import type { SceneId } from "../components/Background";
 
-// Rimuru Tempest — stage-by-stage power scale through the manga
-// (Kawakami's adaptation, Ch. 1 → Ch. 146 "Memory's End Requiem",
-// which adapts light novel volumes 1–11).
+// Rimuru Tempest — stage-by-stage power scale through the whole story:
+// the manga (Ch. 1 → Ch. 146 "Memory's End Requiem", = LN vols 1–11),
+// then the light novel to its final volume 23 "Genesis of Rivalry",
+// where Rimuru absorbs Luvelgé (Ivaragé fused with Veldanava and Lucia).
 //
 // Values are a fan scale in the style of the reference video: they rise
 // roughly exponentially with each feat, dip when the story weakens
@@ -20,6 +21,7 @@ export type Stage = {
   image: string; // file in public/characters/
   scale?: number; // display-size multiplier (slimes are small)
   scene: SceneId;
+  infinite?: boolean; // final stage: count up, then show "∞"
 };
 
 export const STAGES: Stage[] = [
@@ -106,7 +108,7 @@ export const STAGES: Stage[] = [
     arc: "Shizu Arc",
     value: 38_000,
     tier: "rankAminus",
-    image: "human-mask.png",
+    image: "rimuru-shizu.png",
     scene: "forest",
   },
   {
@@ -237,7 +239,7 @@ export const STAGES: Stage[] = [
     arc: "Founding Festival Arc",
     value: 21_000_000,
     tier: "octagram",
-    image: "throne.png",
+    image: "chancellor.png",
     scene: "festival",
   },
   {
@@ -253,11 +255,83 @@ export const STAGES: Stage[] = [
   {
     id: "chronoa",
     name: "vs Chronoa",
-    detail: "Will of Destruction · Ch. 145–146",
-    arc: "Chosen Hero Arc · Latest Chapters",
+    detail: "Shizu's Mask · Chloe & Hinata Saved",
+    arc: "Manga Finale · Ch. 145–146",
     value: 36_000_000,
     tier: "peak",
-    image: "sovereign.png",
+    image: "human-mask.png",
     scene: "chronoa",
+  },
+  // ---- light novel only from here (vols 12–23) ----
+  {
+    id: "empire",
+    name: "Imperial Invasion Crushed",
+    detail: "900,000-Strong Imperial Army",
+    arc: "LN Vol. 13 · Imperial Invasion",
+    value: 52_000_000,
+    tier: "specialS",
+    image: "throne.png",
+    scene: "empire",
+  },
+  {
+    id: "ultimate",
+    name: "Ultimate Slime",
+    detail: "Evolved into a True Dragon · Ciel Named",
+    arc: "LN Vol. 15 · The Abyss Unleashed",
+    value: 1_200_000_000,
+    tier: "trueDragon",
+    image: "ultimate-slime.png",
+    scene: "dragon",
+  },
+  {
+    id: "azathoth",
+    name: "Azathoth, God of the Void",
+    detail: "Raphael + Beelzebuth + Veldora + Velgrynd",
+    arc: "LN Vol. 16 · End of the Game",
+    value: 2_600_000_000,
+    tier: "trueDragon",
+    image: "harmonizer.png",
+    scene: "void",
+  },
+  {
+    id: "michael",
+    name: "Michael Destroyed",
+    detail: "Heaven's Archenemy Falls",
+    arc: "LN Vol. 19 · Royal Capital",
+    value: 5_000_000_000,
+    tier: "catastrophe",
+    image: "ln-vol19.png",
+    scene: "heaven",
+  },
+  {
+    id: "return",
+    name: "Return from Beyond Time",
+    detail: "Survived the End of Space-Time",
+    arc: "LN Vol. 20–23 · Space-Time Abyss",
+    value: 14_000_000_000,
+    tier: "catastrophe",
+    image: "true-dragon.png",
+    scene: "spacetime",
+  },
+  {
+    id: "luvelge",
+    name: "vs Luvelgé",
+    detail: "Ivaragé + Veldanava + Lucia",
+    arc: "LN Vol. 23 · Genesis of Rivalry",
+    value: 99_000_000_000,
+    tier: "catastrophe",
+    image: "sovereign.png",
+    scene: "cosmos",
+  },
+  {
+    id: "creator",
+    name: "Chaos Creator",
+    detail: "Absorbed Luvelgé · The Final Slime",
+    arc: "LN Vol. 23 · Finale",
+    value: 1_000_000_000_000_000,
+    tier: "creator",
+    image: "sacred-sun.png",
+    scene: "genesis",
+    infinite: true,
   },
 ];

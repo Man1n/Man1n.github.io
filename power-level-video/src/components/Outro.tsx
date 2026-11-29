@@ -2,15 +2,19 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile } from "remotion";
 import { LABEL_FONT, NUMBER_FONT } from "../fonts";
 import { STAGES } from "../data/stages";
+import { OUTRO_HEADLINE, SONG_CREDIT } from "../data/config";
 import { TIERS } from "../data/tiers";
 import { FPS } from "../data/timing";
 import { formatPower } from "./PowerBar";
+import { ArrowSymbol, InfinitySymbol } from "./Symbols";
 
 // Final card: every stage on a log-scale strip, then the total growth.
 export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
   const fadeIn = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: "clamp" });
   const first = STAGES[0].value;
-  const last = STAGES[STAGES.length - 1].value;
+  const lastStage = STAGES[STAGES.length - 1];
+  const last = lastStage.value;
+  const lastText = lastStage.infinite ? "infinite" : formatPower(last);
   const maxLog = Math.log10(last);
   const chartL = 160;
   const chartW = 1600;
@@ -43,7 +47,12 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
           opacity: head,
         }}
       >
-        CH. 1 → CH. 146
+        {OUTRO_HEADLINE.split("→").map((part, k) => (
+          <React.Fragment key={k}>
+            {k > 0 ? <ArrowSymbol size={80} color="#ffffff" /> : null}
+            {part.trim()}
+          </React.Fragment>
+        ))}
       </div>
       <div
         style={{
@@ -61,7 +70,13 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
           opacity: interpolate(frame, [66, 76], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >
-        ▲ ×{formatPower(total)} POWER
+        ▲{" "}
+        {lastStage.infinite && frame >= 120 ? (
+          <InfinitySymbol size={46} color="#7dff8a" outline="#000" />
+        ) : (
+          `×${formatPower(total)}`
+        )}{" "}
+        POWER
       </div>
       <div
         style={{
@@ -79,7 +94,7 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
           opacity: interpolate(frame, [80, 92], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}
       >
-        from Satoru Mikami ({formatPower(first)}) to the latest chapter ({formatPower(last)}) · bars on log scale
+        from Satoru Mikami ({formatPower(first)}) to {lastStage.name} ({lastText}) · bars on log scale
       </div>
       {STAGES.map((s, i) => {
         const appear = interpolate(frame, [10 + i * 2.2, 22 + i * 2.2], [0, 1], {
@@ -119,6 +134,21 @@ export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
           </React.Fragment>
         );
       })}
+      <div
+        style={{
+          position: "absolute",
+          right: 40,
+          bottom: 22,
+          fontFamily: LABEL_FONT,
+          fontStyle: "italic",
+          fontWeight: 800,
+          fontSize: 22,
+          color: "rgba(255,255,255,0.75)",
+          opacity: interpolate(frame, [100, 115], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        {SONG_CREDIT}
+      </div>
     </AbsoluteFill>
   );
 };
