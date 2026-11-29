@@ -1,0 +1,145 @@
+import React from "react";
+import { LABEL_FONT, NUMBER_FONT } from "../fonts";
+import type { Stage } from "../data/stages";
+import { TIERS } from "../data/tiers";
+
+export const NamePlate: React.FC<{
+  stage: Stage;
+  index: number;
+  side: "left" | "right";
+  opacity: number;
+  slide: number; // px offset while entering
+}> = ({ stage, index, side, opacity, slide }) => {
+  const t = TIERS[stage.tier];
+  const left = side === "left";
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 34,
+        [left ? "left" : "right"]: 54,
+        width: 560,
+        textAlign: left ? "left" : "right",
+        opacity,
+        transform: `translateX(${left ? -slide : slide}px)`,
+      }}
+    >
+      <div
+        style={{
+          display: "inline-block",
+          padding: "4px 16px",
+          background: t.glow,
+          color: "#111",
+          fontFamily: LABEL_FONT,
+          fontWeight: 900,
+          fontStyle: "italic",
+          fontSize: 26,
+          letterSpacing: 2,
+          clipPath: "polygon(6% 0, 100% 0, 94% 100%, 0 100%)",
+        }}
+      >
+        {index === 0 ? "START" : `STAGE ${String(index).padStart(2, "0")}`}
+      </div>
+      <div
+        style={{
+          fontFamily: NUMBER_FONT,
+          fontSize: stage.name.length > 20 ? 54 : 64,
+          lineHeight: 1.05,
+          color: "white",
+          WebkitTextStroke: "3px #000",
+          paintOrder: "stroke fill",
+          textShadow: `0 0 20px ${t.glow}, 0 4px 0 #000`,
+          textTransform: "uppercase",
+          marginTop: 6,
+        }}
+      >
+        {stage.name}
+      </div>
+      <div
+        style={{
+          fontFamily: LABEL_FONT,
+          fontWeight: 800,
+          fontStyle: "italic",
+          fontSize: 28,
+          color: "#f2f2f2",
+          WebkitTextStroke: "1.5px #000",
+          paintOrder: "stroke fill",
+          textShadow: "0 2px 0 #000",
+        }}
+      >
+        {stage.detail}
+      </div>
+    </div>
+  );
+};
+
+export const ArcBanner: React.FC<{ arc: string; opacity: number }> = ({ arc, opacity }) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 40,
+      left: 660,
+      width: 600,
+      display: "flex",
+      justifyContent: "center",
+      opacity,
+    }}
+  >
+    <div
+      style={{
+        padding: "8px 26px",
+        background: "rgba(0,0,0,0.6)",
+        border: "2px solid rgba(255,255,255,0.75)",
+        borderRadius: 999,
+        color: "white",
+        fontFamily: LABEL_FONT,
+        fontWeight: 900,
+        fontStyle: "italic",
+        fontSize: 26,
+        letterSpacing: 2,
+        textTransform: "uppercase",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {arc}
+    </div>
+  </div>
+);
+
+export const ChangeCallout: React.FC<{
+  from: number;
+  to: number;
+  x: number; // centre x
+  y: number; // bottom y
+  progress: number; // 0..1 pop
+}> = ({ from, to, x, y, progress }) => {
+  if (progress <= 0) return null;
+  const up = to >= from;
+  const ratio = to / from;
+  const text = up
+    ? ratio >= 2
+      ? `▲ ×${ratio >= 100 ? Math.round(ratio).toLocaleString("en-US") : ratio.toFixed(1)}`
+      : `▲ +${Math.round((ratio - 1) * 100)}%`
+    : `▼ −${Math.round((1 - ratio) * 100)}%`;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x - 200,
+        width: 400,
+        top: y - 70 - progress * 18,
+        textAlign: "center",
+        fontFamily: NUMBER_FONT,
+        fontSize: 54,
+        color: up ? "#7dff8a" : "#ff5a5a",
+        WebkitTextStroke: "3px #000",
+        paintOrder: "stroke fill",
+        textShadow: "0 4px 0 #000",
+        opacity: Math.min(1, progress * 2),
+        transform: `scale(${0.7 + 0.3 * Math.min(1, progress * 1.5)})`,
+      }}
+    >
+      {text}
+    </div>
+  );
+};

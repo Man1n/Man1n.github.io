@@ -1,0 +1,124 @@
+import React from "react";
+import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile } from "remotion";
+import { LABEL_FONT, NUMBER_FONT } from "../fonts";
+import { STAGES } from "../data/stages";
+import { TIERS } from "../data/tiers";
+import { FPS } from "../data/timing";
+import { formatPower } from "./PowerBar";
+
+// Final card: every stage on a log-scale strip, then the total growth.
+export const Outro: React.FC<{ frame: number }> = ({ frame }) => {
+  const fadeIn = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: "clamp" });
+  const first = STAGES[0].value;
+  const last = STAGES[STAGES.length - 1].value;
+  const maxLog = Math.log10(last);
+  const chartL = 160;
+  const chartW = 1600;
+  const colW = chartW / STAGES.length;
+  const chartBottom = 1010;
+  const chartH = 420;
+  const head = spring({ frame: frame - 6, fps: FPS, config: { damping: 12 } });
+  const total = interpolate(frame, [70, 120], [0, last / first], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+
+  return (
+    <AbsoluteFill style={{ opacity: fadeIn }}>
+      <AbsoluteFill style={{ background: "rgba(0,0,0,0.55)" }} />
+      <div
+        style={{
+          position: "absolute",
+          top: 60,
+          width: "100%",
+          textAlign: "center",
+          fontFamily: NUMBER_FONT,
+          fontSize: 96,
+          color: "white",
+          WebkitTextStroke: "4px #000",
+          paintOrder: "stroke fill",
+          textShadow: "0 0 30px #7af4ff, 0 6px 0 #000",
+          transform: `scale(${0.6 + 0.4 * head})`,
+          opacity: head,
+        }}
+      >
+        CH. 1 → CH. 146
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 190,
+          width: "100%",
+          textAlign: "center",
+          fontFamily: LABEL_FONT,
+          fontStyle: "italic",
+          fontWeight: 900,
+          fontSize: 60,
+          color: "#7dff8a",
+          WebkitTextStroke: "2.5px #000",
+          paintOrder: "stroke fill",
+          opacity: interpolate(frame, [66, 76], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        ▲ ×{formatPower(total)} POWER
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 270,
+          width: "100%",
+          textAlign: "center",
+          fontFamily: LABEL_FONT,
+          fontStyle: "italic",
+          fontWeight: 800,
+          fontSize: 32,
+          color: "#e8e8e8",
+          WebkitTextStroke: "1.5px #000",
+          paintOrder: "stroke fill",
+          opacity: interpolate(frame, [80, 92], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        }}
+      >
+        from Satoru Mikami ({formatPower(first)}) to the latest chapter ({formatPower(last)}) · bars on log scale
+      </div>
+      {STAGES.map((s, i) => {
+        const appear = interpolate(frame, [10 + i * 2.2, 22 + i * 2.2], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.out(Easing.cubic),
+        });
+        const h = (Math.max(Math.log10(s.value), 0.2) / maxLog) * chartH * appear;
+        const t = TIERS[s.tier];
+        const x = chartL + i * colW;
+        return (
+          <React.Fragment key={s.id}>
+            <div
+              style={{
+                position: "absolute",
+                left: x + 6,
+                top: chartBottom - h,
+                width: colW - 12,
+                height: h,
+                background: `linear-gradient(180deg, ${t.barTop}, ${t.barBottom})`,
+                boxShadow: "inset 0 0 0 2px rgba(255,255,255,0.8)",
+              }}
+            />
+            <Img
+              src={staticFile(`characters/${s.image}`)}
+              style={{
+                position: "absolute",
+                left: x + colW / 2 - 30,
+                top: chartBottom - h - 66,
+                width: 60,
+                height: 60,
+                objectFit: "contain",
+                opacity: appear,
+                filter: "drop-shadow(0 2px 3px #000)",
+              }}
+            />
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
